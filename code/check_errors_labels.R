@@ -1,18 +1,15 @@
-library(tidyverse)
-library(exifr)
+
+suppressMessages(suppressWarnings({
+    library(tidyverse)
+    library(exifr)
+}))
 
 flora_vascular <- list.files("images/flora_vascular", full.names = TRUE)
 invertebrados <- list.files("images/invertebrados", full.names = TRUE)
 
-# read_exif(flora_vascular) %>% 
-#     select(FileName) %>%
-#     print(n=Inf) %>%
-#     as.vector()
-# 
-# read_exif(invertebrados) %>%
-#     select(FileName) %>%
-#     print(n=Inf) %>%
-#     as.vector()
+print("==========================================================")
+print(">>> THIS ARE THE ERRORS THAT YOU HAVE IN PLANTAE THIS WEEK")
+print("==========================================================")
 
 read_exif(flora_vascular) %>%
     rename_all(tolower) %>%
@@ -26,7 +23,11 @@ read_exif(flora_vascular) %>%
     too_many = "debug") %>% 
     select(id, filename_ok, filename_pieces) %>%
     filter(filename_ok == FALSE)%>%
-    print(n=Inf)
+    as.data.frame()
+
+print("==========================================================")
+print(">>> THIS ARE THE ERRORS THAT YOU HAVE IN METAZOA THIS WEEK")
+print("==========================================================")
 
 read_exif(invertebrados) %>%
     rename_all(tolower) %>%
@@ -40,5 +41,5 @@ read_exif(invertebrados) %>%
     too_many = "debug") %>% 
     select(id, filename_ok, filename_pieces) %>%
     filter(filename_ok == FALSE) %>%
-    print(n=Inf)
+    as.data.frame()
 
