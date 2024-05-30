@@ -12,7 +12,7 @@ suppressMessages(suppressWarnings({
 }))
 ##----------------------------------------------------------------------------#
 ## Datos ##
-source("code/04process_exif.R")
+source("code/R/01process_exif.R")
 
 invertebrates <- read_tsv("data/coord_invertebrates.tsv")
 plantae <- read_tsv("data/coord_plantae.tsv") 

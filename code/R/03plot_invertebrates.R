@@ -9,6 +9,9 @@ library(leaflet.extras)
 library(glue)
 library(crosstalk)
 
+# Url for finding the species in biota https://www.biodiversidadcanarias.es/biota/
+url_biota <- "https://www.biodiversidadcanarias.es/biota/especie/"
+
 ## Load the data
 enp_map <- read_sf("data/gran_canaria_shp/gc_pne.shp") |>
   st_transform(map, crs = 4326) |>
@@ -21,25 +24,15 @@ enp_map <- read_sf("data/gran_canaria_shp/gc_pne.shp") |>
                                        "Reserva Natural Integral", 
                                        "Sitio de Interés Científico")))
 
-protected_species <- read_sf("data/gran_canaria_shp/protected_species_layer.shp") |>
-  mutate(specie = paste0(specie, " ", "(", str_to_lower(name), ")")) |>
-  group_by(specie, geometry) |>
-  summarise(n = n()) |>
-  ungroup() |>
-  group_by(geometry) |>
-  summarise(species = paste(specie, collapse = "<br>> "),
-            n = n())
-
 zec_map <- read_sf("data/gran_canaria_shp/gc_zec.shp") |> 
   rename_all(tolower) |>
   st_transform(map, crs = 4326) 
 
-species <- read_tsv("data/coord_plantae.tsv") |>
-  mutate(family = str_to_title(family),
-         order = str_to_title(order),
-         class = str_to_title(class), 
-         division = str_to_title(division)) |>
-         filter(category != "Especie protegida")
+species <- read_tsv("data/coord_invertebrates.tsv",na ="") |>
+    mutate(family = str_to_title(family),
+           order = str_to_title(order),
+           class = str_to_title(class), 
+           phylo = str_to_title(phylo)) 
 
 jardin_botanico <- read_sf("data/gran_canaria_shp/jardin_botanico.shp")
 
@@ -53,12 +46,9 @@ pal_pne <- colorFactor(
 )
 
 pal_species <- colorFactor(
-  palette = c("#ff0000", "#59ff00", "#ffae00"),
+  palette = c("#ff0000", "#59ff00", "#2600ff"),
   domain = species$category
 )
-
-bins <- c(1, 2, 4, Inf)
-pal_protected_especies <- colorBin("YlOrRd", domain = protected_species$n, bins = bins)
 
 sd <- SharedData$new(data = species)
 
@@ -111,75 +101,45 @@ map <- leaflet() |>
               ),              
               weight = 0, fillOpacity = .5,
               group = "Red Natura 2000") |>
-  addPolygons(data = protected_species,
-              fillColor = ~pal_protected_especies(n),
-              color = "transparent",
-              dashArray = "3",
-              label = paste0("<p style='text-align:left;'>",
-                             "###=================================###",
-                             "<br>### <strong>ESPECIES PROTEGIUDAS DEL LUGAR</strong> ###", 
-                             "<br>###=================================###", 
-                             glue("<br>==> <strong>Número de especies protegidas en total: <u>{protected_species$n}</u></strong>"),
-                             glue("<br>> <i>{protected_species$species}</i>"),
-                             "</p>") |> 
-                lapply(htmltools::HTML),
-              labelOptions = labelOptions(
-                style = list("font-weight" = "normal",
-                             padding = "3px 8px"),
-                textsize = "10px",
-                direction = "auto"
-              ),              
-              weight = 0, fillOpacity = .9,
-              group = "Especies Protegidas") |>
   addPolygons(data = jardin_botanico, 
               fillColor = "yellow", fillOpacity = .5, weight = 1) |>
   addCircleMarkers(data = sd, 
                    lat = ~latitude, lng = ~longitude,
-                   popup = paste0(#glue("<img src='{species$sourcefile}'/>"),
-                                  "<p style='text-align:left;'", 
-                                  "=========================",  
-                                  "<br><strong>Identificador (ID</strong>): ", species$id,
-                                  "<br>=========================",  
-                                  "<br><strong>División:</strong> ", species$division,
+                   popup = paste0(#glue("<img src='{species$sourcefile}'/>")
+                                  "<p style='text-align:left;'>", 
+                                  "<strong>Identificador (ID</strong>): ", species$id,
+                                  glue("<br><a href={url_biota}{species$id_biota}><strong>Biota:</strong> {species$id_biota}</a>"),
+                                  "<br>=========================",
+                                  "<br><strong>Filo:</strong> ", species$phylo,
                                   "<br><strong>Clase:</strong> ", species$class,
                                   "<br><strong>Orden:</strong> ", species$order,
                                   "<br><strong>Familia:</strong> ", species$family,
-                                  "<br><strong>Especie:</strong> ", glue("<i>{species$specie}</i>"), " ", species$author,
-                                  "<br><strong>Nomb. común:</strong> ", species$name,
+                                  "<br><strong>Especie:</strong> ", glue("<i>{species$specie}</i>"), " ", species$author, # No funciona unfortunately
+                                  "<br><strong>Nomb. común:</strong> ", species$name, 
                                   "<br>=========================",
                                   "<br><strong>Género Endémico</strong>: ", species$endemic_genus, 
                                   "<br><strong>Especie Endémica:</strong> ", species$endemic_specie,
                                   "<br><strong>Subespecie Endémica:</strong> ", species$endemic_subspecie,
-                                  "<br><strong>Origen:</strong> ", species$origin,
+                                  "<br><strong>Origen:</strong> ", species$origin, 
                                   "<br>=========================",
                                   "<br><strong>Fecha:</strong> ", species$gpsdatetime,
                                   "<br>=========================",
                                   "</p>") |> lapply(htmltools::HTML), 
                    fillOpacity = 1, 
                    fillColor = ~pal_species(category), weight = .3, # fillColor = ~pal_species(class)  
-                   radius = 8,
-                   group = "Especies") |>
-  addLegend(data = protected_species, 
-            "bottomleft", 
-            pal = pal_protected_especies,
-            values = ~n, 
-            title = "<strong>Especies protegidas</strong>", 
-            opacity=1, 
-            group = "Leyenda especies<br>protegidas") |>
+                   radius = 8, group = "Especies") |>
   addLegend(data = species, "bottomleft", pal = pal_species,
-            values = ~category, title = "<strong>Especies NO protegidas</strong>", 
-            opacity=1, group = "Leyenda Especies") |> 
-  addLayersControl(baseGroups = c("SIN CAPA", "Espacios Naturales<br>Protegidos", 
-                                  "Red Natura 2000", "Especies Protegidas"), 
-                   overlayGroups = c("Especies", "Leyenda Especies", 
-                                     "Leyenda especies<br>protegidas"),
-                   options = layersControlOptions(collapsed = T, autoZIndex = TRUE))  |>
+            values = ~category, title = "<strong>Leyenda:</strong>", 
+            opacity=1, group = "Leyenda") |>
+  addLayersControl(baseGroups = c("SIN CAPA", "Espacios Naturales<br>Protegidos", "Red Natura 2000"), 
+                   overlayGroups = c("Especies", "Leyenda"),
+                   options = layersControlOptions(collapsed = T)) |>
   addResetMapButton() |>
   htmlwidgets::onRender("
-    function(el, x) {
-      this.on('baselayerchange', function(e) {
-        e.layer.bringToBack();
-      });
+  function(el, x) {
+    this.on('baselayerchange', function(e) {
+      e.layer.bringToBack();
+    });
 
       var css = '.info.legend.leaflet-control { text-align: left; }';
       var head = document.head || document.getElementsByTagName('head')[0];
@@ -191,6 +151,5 @@ map <- leaflet() |>
         style.appendChild(document.createTextNode(css));
       }
       head.appendChild(style);
-    }
-  ") 
-
+  }
+  ")
