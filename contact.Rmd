@@ -271,7 +271,7 @@ de proyecto.
 
 </center>
 
-Pon tus datos en caso de que quieras contactar!
+Pon tus datos en caso de que quieras contactar! (En proceso... puedes escribirme al siguiente email: [jcge97@gmail.com](mailto:`r rmarkdown::metadata$email_adress`))
 
 <div class="contact-container">
 <form action="https://formsubmit.co/jcge97@gmail.com" method="POST">
