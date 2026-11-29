@@ -121,9 +121,17 @@ body {
 
 </center>
 
-
-
-<div style="background-color: #88e098; padding: 15px; border-radius: 15px;">
+<div style="
+background:
+  linear-gradient(rgba(255, 255, 255, 0.75),
+                  rgba(255, 255, 255, 0.75)),
+  url('images/background/teide.jpg') center/cover no-repeat;
+background-color: #ffffff;
+padding: 15px;
+border-radius: 15px;
+width: 100%;
+box-sizing: border-box;
+">
 
 Mapa interactivo formado por varias capas:
 
@@ -133,19 +141,18 @@ Mapa interactivo formado por varias capas:
       <strong>CAPAS BÁSICAS</strong>:<br>
       &bull; Por defecto sin capa<br> 
       &bull; Espacios Naturales Protegidos (ENP)<br> 
+      &bull; Zonas de Especial Conservación (ZEC)<br>
       &bull; Especies Protegidas<br>
     </td>
     <td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background-color: ;">
       <strong>CAPAS EN SEGUNDO PLANO:</strong><br>
-  &bull; Especies (<span style='color: green'><u>nativas no protegidas</u></span>, <span style='color: red'><u>introducidas</u></span> y <span style='color: orange'><u>traslocadas</u></span>)<br>
+  &bull; Especies (<span style='color: green'><u>nativas no protegidas</u></span>, <span style='color: red'><u>introducidas</u></span>)<br>
   &bull; Leyendas
     </td>
   </tr>
 </table>
 
 Ayuda para el manejo del mapa &#10132; [documentación](`r rmarkdown::metadata$documentation`).
-
-</div>
 
 <br>
 
@@ -163,13 +170,26 @@ bscols(
     ""
   ))
 
-
 map
 ```
 
+</div>
+
+<br>
+
 ### **MI INVENTARIO DE ESPECIES**
 
-<div style="background-color: #88e098; padding: 15px; border-radius: 15px;">
+<div style="
+background:
+  linear-gradient(rgba(255, 255, 255, 0.75),
+                  rgba(255, 255, 255, 0.75)),
+  url('images/background/coronaforestal.jpg') center/cover no-repeat;
+background-color: #fff3d8;
+padding: 15px;
+border-radius: 15px;
+width: 100%;
+box-sizing: border-box;
+">
 
 <strong>Esta es una tabla con todas las especies que he identificado hasta la fecha.</strong> 
 
@@ -179,12 +199,13 @@ map
 
 * También puedes usar los <u>buscadores encima de cada columna</u> para una búsqueda más específica.
 
-</div>
-
 ```{r, echo = FALSE, message = FALSE, warning=FALSE}
 source("code/R/10tables.R")
 gt_species
 ```
+
+</div>
+
 <br>
 
 <div style="text-align: center;">

@@ -119,13 +119,31 @@ body {
 
 </center>
 
-## ***BIENVENID@ A ESTA WEB*** 👨‍💻
+## ***SOBRE MI WEB*** 👨‍💻
 
-<div style="background-color: #88e098; padding: 15px; border-radius: 15px;">
+<div style="
+background:
+linear-gradient(rgba(255, 255, 255, 0.75),
+rgba(255, 255, 255, 0.75)),
+url('images/background/philanthus triangulum.jpg') center/cover no-repeat;
+background-color: #ffffff;
+padding: 15px;
+border-radius: 15px;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 20px;
+">
 
-Esta es una WEB personal de especies de **<u>flora</u>** y **<u>fauna</u>** en la isla de **Gran Canaria** 🏝️ originalmente, pero que he ido ampliando a otras islas.  
+<div style="flex: 2; min-width: 280px;">
 
-Las Islas con especies y su número son:
+<!-- AQUÍ MANTIENES TODO TU TEXTO Y CÓDIGO R -->
+
+Esta web recoge registros fotográficos de flora y fauna de las Islas Canarias, inicialmente centrados en Gran Canaria 🏝️ y posteriormente ampliados al resto del archipiélago. Nace de mi interés por combinar el estudio de la biodiversidad con el análisis y la gestión de datos.
+
+Desde 2024, desarrollo una base de datos de biodiversidad canaria a partir de fotografías, procesadas mediante herramientas de software libre. El proyecto es reproducible y comparto el código en GitHub para facilitar que otras personas puedan replicarlo.
+
+Actualmente, las islas representadas y el número de especies registradas son:
 
 ```{r, echo = FALSE, message = FALSE, warning=FALSE}
 
@@ -154,13 +172,35 @@ lz <- subset(num_species_island, isla_muni == "LANZAROTE")[,2]
 
 * Las coordenadas se obtendrán ***in situ*** a partir de **fotografías** &#128247; 
 
+**Uso de bases de datos públicas**
+
+Para construir mi base de datos de especies, he integrado la información de mis fotografías con datos oficiales del Gobierno de Canarias procedentes de BIOCAN, que incluye tres fuentes principales:
+
+- [BIOTA](https://www.biodiversidadcanarias.es/biota): información sobre distribución, taxonomía e identificación de especies silvestres.
+
+- [CENTINELA](https://www.biodiversidadcanarias.es/centinela): información sobre especies protegidas y su estado de conservación.
+
+- [EXOS](https://www.biodiversidadcanarias.es/exos): información sobre especies exóticas, introducidas e invasoras.
+
+Datos Espaciales de [GRAFCAN](https://www.grafcan.es/), empresa pública que aporta datos espaciales de Canarias, entre los datos abiertos [(OpenData)](https://www.grafcan.es/servicios/portal-de-datos-abiertos-opendata/) que aportan me interesa complementar mis datos con:
+
+- Red de Espacios Naturales Protegidos de Canarias (ENP).
+
+- Zonas de Especial conservación (ZEC) de Canarias.
+
+Estas fuentes permiten complementar los registros fotográficos con información oficial sobre la biodiversidad de Canarias y espacial.
+
 </div>
 
-<center>
+<div style="flex: 1; min-width: 220px; text-align: center;">
+<img src="figures/GC_mapa.png" 
+     alt="Mapa de Gran Canaria"
+     style="width: 100%; max-width: 550px; height: auto;"/>
+</div>
 
-<img src="figures/GC_mapa.png" alt="drawing"/>
+</div>
 
-</center>
+<br>
 
 ## <strong>MAPAS INTERACTIVOS CON LOS ORGANISMOS</strong> (inventario) 🗺️️
 
@@ -178,13 +218,13 @@ plantae <- nrow(filter(num_species_domain, domain == "Plantae"))
 
 <table style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 10px 0; color: black;">
   <tr>
-    <td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background-color: #FFF1F0;">
+    <td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(255, 241, 240, 0.80)), url('images/background/cerceris.jpg') center/cover no-repeat; background-color: #FFF1F0;">
       <center><strong><span style="color: #870909;"><u>ANIMALES</u></span></strong> 🐌 🐜</center><br>
       Especies de <u>invertebrados</u> y <u>vertebrados</u> terrestres.
       <br><br>
       En total <strong><u>`r metazoa`</u></strong> especies de animales identificadas.
     </td>
-    <td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background-color: #F0F7EE;">
+    <td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(255, 241, 240, 0.80)), url('images/background/taginaste rojo.jpg') center/cover no-repeat; background-color: #F0F7EE;">
       <center><strong><span style="color: green;"><u>FLORA y VEGETACIÓN</u></span></strong> 🌺</center><br>
       Principalmente <u>fanerógamas</u> y de <u>criptógamas</u> helechos, pero me gustaría hacerlo también de <u>briófitos</u>.
       <br><br>

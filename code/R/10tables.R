@@ -51,18 +51,27 @@ gt_species <- table_species %>%
         origin = md("**ORIGEN**"),
         isla_muni = md("**ISLA**"),
     ) %>%
-    tab_options(
-        table.background.color = "#fff3d8"
-    ) %>%
-    opt_stylize(
-        color = "blue"
-    ) %>%
+#    opt_stylize(
+#        color = "blue"
+#    ) %>%
     opt_interactive(
-    use_search = TRUE,
-    use_filters = TRUE,
-    use_resizers = TRUE,
-    use_highlight = TRUE,
-    use_compact_mode = TRUE,
-    use_text_wrapping = FALSE,
-    use_page_size_select = TRUE
-    )
+        use_search = TRUE,
+        use_filters = TRUE,
+        use_resizers = TRUE,
+        use_highlight = TRUE,
+        use_compact_mode = TRUE,
+        use_text_wrapping = FALSE,
+        use_page_size_select = TRUE
+    ) %>%    
+    tab_options(
+        table.background.color = "transparent",
+        table_body.hlines.style = "none",
+        table_body.vlines.style = "none"
+    )  %>%
+    tab_style(
+        style = cell_text(
+            weight = "bold",
+            color = "black"
+        ),
+        locations = cells_body()
+    ) 

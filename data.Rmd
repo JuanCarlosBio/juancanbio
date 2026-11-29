@@ -128,6 +128,8 @@ body {
 source("code/R/09statistics.R")
 ```
 
+Se muestran el número de observaciones a las que he podido identificar (o intentado lo mejor posibe) a nivel de especie. Es decir, no muestro el número de especies, si no el de mis observaciones, donde se puede repetir la misma especie varias veces.
+
 <center>
 
   |         **Organismos**       | **Nº CLASIFICADAS** | 
@@ -143,15 +145,48 @@ source("code/R/09statistics.R")
 
 ## Número de especies de Metazoos y Plantas Clasificadas:    
 
+En el siguiente gráfico se muestran en concreto, el número de especies que representan mis observaciones. Por el momento, sólo identifico especies de animales y plantas. 
+
 <center>
 
-![](figures/n_plantae_metazoa.png)
+<div style="figures/n_plantae_metazoa.png">
+  <img 
+    src="figures/n_plantae_metazoa.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
 
 </center>
 
 ---
 
 ## Tabla de la endemicidad de las especies de plantas y animales identificadas:
+
+En la siguiente tabla se muestra la endemicidad de las especies, sólo teniendo en cuenta su endemicidad en canarias (no en toda la macoronesia como en biota).
 
 ```{r, echo = FALSE, message = FALSE, warning=FALSE}
 gt_endemism
@@ -161,29 +196,149 @@ gt_endemism
 
 ## Especies categorizadas según su *origen* y *protección*:
 
-### Gráfico para las especies de animales:
+A continuación, se muestran el número de especies según su clasificación, según sean nativas pero no protegidas, especies protegidas en canarias y especies.
+
+La clasificación de las especies además de la información del buscador Biota, se basan en otras bases de datos
+
+### *Gráfico para las especies de animales:*
 
 <center>
 
-![](figures/n_category_invertebrates.png)
+<div style="figures/n_category_invertebrates.png">
+  <img 
+    src="figures/n_category_invertebrates.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
 
 </center>
 
-### Gráfico para las especies de plantas:
+### *Gráfico para las especies de plantas:*
 
 <center>
 
-![](figures/n_category_plantae.png)
+<div style="figures/n_category_plantae.png">
+  <img 
+    src="figures/n_category_plantae.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
 
 </center>
 
 # **Número de especies por isla**
 
-![](figures/plot_species_per_islands.png)
+<div style="figures/plot_species_per_islands.png">
+  <img 
+    src="figures/plot_species_per_islands.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
 
 ## Número de especies de animales y plantas por isla
 
-![](figures/plot_species_per_islands_type.png)
+<div style="figures/plot_species_per_islands_type.png">
+  <img 
+    src="figures/plot_species_per_islands_type.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
 
 # **Espacios Protegidos**
 
@@ -191,9 +346,38 @@ En esta base de datos se guarda información de especies que aparecen en la ***R
 
 ## Porcentaje de Especies que he observado en ENP y fuera de ellos:
 
-![](figures/plot_observations.png)
+<div style="figures/plot_observations.png">
+  <img 
+    src="figures/plot_observations.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
 
-### Estudio detallado de las especies en los ENP de ***Gran Canaria***
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
+
+### *Estudio detallado de las especies en los ENP de **Gran Canaria***
 
 <div style="figures/plot_gc_species_pne.png">
   <img 
@@ -273,7 +457,7 @@ function openImage(src) {
 
 En Canarias hay zonas de conservación, que son áreas protegidas determinadas por la Unión Europea.
 
-### Isla de Gran Canaria
+### *Isla de Gran Canaria*
 
 En este apartado, muestro las estadísticas de mis especies en cada zona de La isla.
 
