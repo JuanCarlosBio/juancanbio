@@ -21,9 +21,6 @@ reset.bash
 
 Rplots.pdf
 
-images/*
-!images/README.txt
-
 # History files
 .Rhistory
 .Rapp.history
