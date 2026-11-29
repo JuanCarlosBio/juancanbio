@@ -34,7 +34,7 @@ gdf_area_species = (
     .dropna(subset=['index_right']))
 
 gdf_area_protectd_species = gdf_area_species[
-  gdf_area_species["category"] == "Especie protegida"
+  gdf_area_species["category"] == "Especie Protegida"
   ]
 
 species_plus_pne = gpd.overlay(species_points, gc_pne, how="intersection")

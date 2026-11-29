@@ -13,9 +13,9 @@ centinela_species <- read_delim(
   ) %>%
   select(scientific_name = `Nombre especie/subespecie`)  
 
-print("-------------------------------------------------------------------")
-print(">>> There should only be 'Especie protegida' - 'Especie traslocada'")
-print("-------------------------------------------------------------------")
+print("--------------------------------------------")
+print(">>> There should only be 'Especie protegida'")
+print("--------------------------------------------")
 
 filtering <- species %>%
   filter(scientific_name %in% centinela_species$scientific_name) %>%

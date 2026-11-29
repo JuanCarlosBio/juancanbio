@@ -13,9 +13,12 @@ read_tsv("data/species/raw/raw_dropbox_links_plantae_content.tsv") %>%
     filter(!(str_detect(filename,  "NO CLASIFICADO"))) %>% 
     select(filename) %>%
     separate_wider_delim(filename, delim = "-",
-                         names = c("id", "specie",
-                                   "endemic_genus", "endemic_specie", "endemic_subspecie",
-                                   "origin", "category", "id_biota"),
+                         names = c("id", 
+                                   "specie",
+                                   "endemic_genus", 
+                                   "endemic_specie", 
+                                   "endemic_subspecie",
+                                   "id_biota"),
     too_few = "debug",
     too_many = "debug") %>% 
     select(id, filename_ok, filename_pieces) %>%
@@ -30,9 +33,12 @@ read_tsv("data/species/raw/raw_dropbox_links_metazoa_content.tsv") %>%
     filter(!(str_detect(filename,  "NO CLASIFICADO"))) %>% 
     select(filename) %>%
     separate_wider_delim(filename, delim = "-",
-                         names = c("id", "specie", 
-                                   "endemic_genus", "endemic_specie", "endemic_subspecie",
-                                   "origin", "category", "id_biota"),
+                         names = c("id", 
+                                   "specie", 
+                                   "endemic_genus", 
+                                   "endemic_specie", 
+                                   "endemic_subspecie",
+                                   "id_biota"),
     too_few = "debug",
     too_many = "debug") %>% 
     select(id, filename_ok, filename_pieces) %>%

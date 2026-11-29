@@ -16,6 +16,9 @@ suppressMessages(suppressWarnings({
 ## algún campo más
 
 data_biota <- read_tsv("data/biota/processed/biota_data_processed.tsv")
+data_centinela <- read_tsv("data/biota/processed/centinela_data_processed.tsv")
+data_exos <- read_tsv("data/biota/processed/exos_data_processed.tsv") |>
+    select(-name)
 
 ##==============================================================================
 ## INFORMACIÓN:
@@ -31,7 +34,7 @@ data_biota <- read_tsv("data/biota/processed/biota_data_processed.tsv")
 ## EJEMPLO:
 ##     rp_species(path = "path/to/speices_plantae.tsv", id_specie_start = "^FV")
 ##==============================================================================
-rp_species <- read_and_processed_species_data <- function(path, id_specie_start)
+main <- read_and_processed_species_data <- function(path, id_specie_start)
 {
     df_species_processed = read_tsv(path) |>
         mutate(
@@ -40,7 +43,7 @@ rp_species <- read_and_processed_species_data <- function(path, id_specie_start)
         filter(
             !(str_detect(filename,  "NO CLASIFICADO")) & 
             str_detect(filename, id_specie_start) & 
-            str_count(filename, "-") == 7
+            str_count(filename, "-") == 5
         ) |> 
         separate_wider_delim(
             gpsposition, 
@@ -60,8 +63,6 @@ rp_species <- read_and_processed_species_data <- function(path, id_specie_start)
                "endemic_genus", 
                "endemic_specie", 
                "endemic_subspecie",
-               "origin", 
-               "category", 
                "id_biota"
             )
         ) |>
@@ -84,61 +85,46 @@ rp_species <- read_and_processed_species_data <- function(path, id_specie_start)
                 !(endemic_subspecie == "es_no") |
                     !(endemic_subspecie == "es_no") ~ "-"
     	    ),
+            gpsdatetime = ymd_hms(gpsdatetime),
+            gpsdatetime = format(gpsdatetime, "%d/%m/%Y")) |> 
+        inner_join(data_biota, ., by="id_biota") |> 
+        mutate( 
+            ## Para el futuro Es Necesario Especies Trasladadas
+            category = case_when(
+                scientific_name %in% 
+                    data_centinela$scientific_name ~ "Especie Protegida",  
+                scientific_name %in% 
+                    data_exos$scientific_name ~ "Especie Introducida",
+                TRUE ~ "Especie Nativa"
+            ),
             origin = case_when(
                 origin == "ns" ~ "Nativo seguro", 
                 origin == "np" ~ "Nativo probable", 
                 origin == "isi" ~ "Introducido seguro invasor", 
                 origin == "isn" ~ "Introducido seguro no invasor", 
                 origin == "ip" ~ "Introducido probable",
-                origin == "isp" ~ "Introducido seguro potencialmente invasor"
-    	    ),
-            category = case_when(
-    	        category == "ep" ~ "Especie protegida",
-                category == "ei" ~ "Especie introducida",
-                category == "et" ~ "Especie traslocada",
-                !(category == "ep") | !(category == "ei") ~ "Especie nativa"
-    	    ),
-            gpsdatetime = ymd_hms(gpsdatetime),
-            gpsdatetime = format(gpsdatetime, "%d/%m/%Y")) |> 
-        inner_join(data_biota, ., by="id_biota") |> 
-        select(-subdivision, division)
+                origin == "isp" ~ "Introducido seguro potencialmente invasor",
+                origin == "isf" ~ "Introducido seguro falta de datos",
+    	    )) |>
+        select(-subdivision, division) |>
+        left_join(data_exos, ., by="scientific_name") |>
+        relocate(id, .before = 1) 
 
     return(df_species_processed)
 
 }
 
-## Process species non protected data
+## Process species plantae and metazoa data and join them into a single file
 
-metazoa <- rp_species(
+metazoa <- main(
     path="data/species/raw/raw_dropbox_links_metazoa_content.tsv", 
-    id_specie_start="^MENP"
+    id_specie_start="^ME"
     ) 
-# |> 
-# readr::write_tsv("data/species/processed/coord_invertebrates.tsv") 
 
-plantae <- rp_species(
+plantae <- main(
     path="data/species/raw/raw_dropbox_links_plantae_content.tsv", 
-    id_specie_start="^PANP"
+    id_specie_start="^PA"
     ) 
-# |>
-# bind_rows(protected_species_layer) |>
-
-## Process species protected data
-
-metazoa_protected <- rp_species(
-    path="data/species/raw/raw_dropbox_links_metazoa_protected_content.tsv", 
-    id_specie_start="^MEEP"
-    ) 
-# |> 
-# readr::write_tsv("data/species/processed/coord_invertebrates.tsv") 
-
-plantae_protected <- rp_species(
-    path="data/species/raw/raw_dropbox_links_plantae_protected_content.tsv", 
-    id_specie_start="^PAEP"
-    ) 
-# |>
-# bind_rows(protected_species_layer) |>
 
 rbind(metazoa, plantae) |>
-    rbind(metazoa_protected, plantae_protected) |>
     readr::write_tsv("data/species/processed/coord_species.tsv")

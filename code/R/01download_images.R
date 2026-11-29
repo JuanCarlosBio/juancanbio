@@ -91,4 +91,3 @@ function_download_images <- function(link_metazoa, link_plantae) {
 }
 
 function_download_images("dropbox_links_plantae", "dropbox_links_metazoa")
-function_download_images("dropbox_links_plantae_protected", "dropbox_links_metazoa_protected")

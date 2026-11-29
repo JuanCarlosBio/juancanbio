@@ -175,7 +175,8 @@ map
 
 <i>Busca filtrando en la tabla las especies o campos (*"<u>search</u>"*):</i>
 
-* <strong><u>Truco</u></strong>: puedes buscar por palabras clave, como <i>"especies nativa"</i>, <i>"especie traslocada"</i>
+* <strong><u>Truco</u></strong>: puedes buscar por palabras clave, como <i>"especies nativa"</i>...
+
 * También puedes usar los <u>buscadores encima de cada columna</u> para una búsqueda más específica.
 
 </div>

@@ -281,7 +281,9 @@ category_invertebrates <- invertebrates_processed |>
   group_by(category) |>
   count() |>
   mutate(category = factor(category,
-                           levels = c("Especie nativa", "Especie protegida", "Especie introducida"),
+                           levels = c("Especie Nativa", 
+                                      "Especie Protegida", 
+                                      "Especie Introducida"),
                            labels = c("Nativas", "Protegidas", "Introducidas")))
 
 category_plantae <- plantae_processed |>
@@ -291,8 +293,10 @@ category_plantae <- plantae_processed |>
   group_by(category) |>
   count() |>
   mutate(category = factor(category,
-                           levels = c("Especie nativa", "Especie protegida", "Especie introducida", "Especie traslocada"),
-                           labels = c("Nativas", "Protegidas", "Introducidas", "Traslocadas")))
+                           levels = c("Especie Nativa", 
+                                      "Especie Protegida", 
+                                      "Especie Introducida"),
+                           labels = c("Nativas", "Protegidas", "Introducidas")))
 
 # Gráfico de los invertebrados
 y_category_animal_axis <- max(category_invertebrates$n) + (max(category_invertebrates$n) * 0.2)
@@ -353,7 +357,7 @@ category_plantae_plot <- category_plantae  |>
                      limits = c(0, y_category_planta_axis)) +
    labs(
      title = "Especies de <span style = 'color: forestgreen'>*PLANTAS*</span> categorizadas según sean:", 
-     subtitle = "<span style = 'color: #59ff00'>*Nativas* (no protegidas)</span>, <span style = 'color: #2600ff'>*Protegidas*</span> o <span style = 'color: #ff0000'>*Introducidas*</span>/<span style = 'color: #ffae00'>*Traslocadas*</span>",
+     subtitle = "<span style = 'color: #59ff00'>*Nativas* (no protegidas)</span>, <span style = 'color: #2600ff'>*Protegidas*</span> o <span style = 'color: #ff0000'>*Introducidas*</span>",
      y = "Nº de especies",
      x = "Especies"
   ) + 

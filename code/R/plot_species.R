@@ -11,7 +11,7 @@ url_photos_species <- "https://raw.githubusercontent.com/biologyphotos/flora_gc/
 
 ## Cargamos las especies
 species <- f_species("species_data_base.csv") |>
-  filter(category != "Especie protegida") |>
+  filter(category != "Especie Protegida") |>
   mutate(species_photos = glue("{url_photos_species}{id_biota}.jpg"))
 
 ## Creamos un recuento de especies en los ENP y lo añadiremos a la etiqueta
@@ -32,7 +32,7 @@ enp_map <- enp_map |>
   ) |> 
   select(-"NA") |>   
   mutate(across(where(is.numeric), ~replace_na(., 0)),
-         total_species = especie_nativa + especie_protegida + especie_introducida + especie_traslocada)
+         total_species = especie_nativa + especie_protegida + especie_introducida)
 
 
 ## Establecemos colores para las especies:
@@ -40,7 +40,7 @@ enp_map <- enp_map |>
 ## * Especie Nativa = verde
 ## * Especie traslocada = naranja
 pal_species <- colorFactor(
-  palette = c("#ff0000", "#59ff00", "#ffae00"),
+  palette = c("#ff0000", "#59ff00"),
   domain = species$category
 )
 
@@ -90,7 +90,7 @@ map <- leaflet() |>
       "<hr style=border: 1px solid black; width: 100%>",
       "<strong><u>Nº de especies observadas en el ENP:</u></strong>",
       glue("<br><strong><span style='color: #15d600'>Nativas</span></strong> = {enp_map$especie_nativa}, <strong><span style='color: blue'>Protegidas</span></strong> = {enp_map$especie_protegida}"), 
-      glue("<br><strong><span style='color: #ff0000'>Introducidas</span></strong> = {enp_map$especie_introducida}, <strong><span style='color: #ffae00'>Traslocadas<span></strong> = {enp_map$especie_traslocada}"),
+      glue("<br><strong><span style='color: #ff0000'>Introducidas</span></strong> = {enp_map$especie_introducida}"),
       glue("<br><strong>Total de especies observadas</strong> = <u>{enp_map$total_species}</u>")
       ) |> 
         lapply(htmltools::HTML),

@@ -2,18 +2,20 @@ rule targets:
     input:
         "data/species/raw/raw_dropbox_links_metazoa_content.tsv",
         "data/species/raw/raw_dropbox_links_plantae_content.tsv",
-        "data/species/raw/raw_dropbox_links_metazoa_protected_content.tsv",
-        "data/species/raw/raw_dropbox_links_plantae_protected_content.tsv",
         "data/islands_shp/municipios.shp",
         "data/islands_shp/eennpp.shp",
         "data/islands_shp/ZEC.shp",
+        "data/islands_shp/Malla_5x5_tierra_c.shp",
         "data/biota/raw/biota_species.csv",
         "data/biota/raw/centinela_species.csv",
+        "data/biota/raw/exos_species.csv",
         "data/gran_canaria_shp/gc_muni.shp",
         "data/gran_canaria_shp/gc_pne.shp", 
         "data/gran_canaria_shp/gc_zec.shp",
         "data/gran_canaria_shp/gc_grid_empty.shp",
         "data/biota/processed/biota_data_processed.tsv",
+        "data/biota/processed/centinela_data_processed.tsv",
+        "data/biota/processed/exos_data_processed.tsv",
         "data/species/processed/coord_species.tsv",
         "data/gran_canaria_shp/protected_species_layer.shp",
         "data/gran_canaria_shp/processed/temp_protected_species.csv",
@@ -31,20 +33,17 @@ rule targets:
         "figures/gc_grid_plot.png",
         "index.html",
         "species.html",
-        "data.html"
+        "data.html",
+        "contact.html"
 
 rule download_images:
     input:
         r_script = "code/R/01download_images.R",
         metadata_metazoa = "metadata/dropbox_links_metazoa.csv",
-        metadata_plantae = "metadata/dropbox_links_plantae.csv",
-        metadata_metazoa_protected = "metadata/dropbox_links_metazoa_protected.csv",
-        metadata_plantae_protected = "metadata/dropbox_links_plantae_protected.csv"
+        metadata_plantae = "metadata/dropbox_links_plantae.csv"
     output:
         "data/species/raw/raw_dropbox_links_metazoa_content.tsv",
-        "data/species/raw/raw_dropbox_links_plantae_content.tsv",
-        "data/species/raw/raw_dropbox_links_metazoa_protected_content.tsv",
-        "data/species/raw/raw_dropbox_links_plantae_protected_content.tsv"
+        "data/species/raw/raw_dropbox_links_plantae_content.tsv"
     conda:
         "code/enviroments/env.yml"
     shell:
@@ -59,7 +58,8 @@ rule download_canary_islands_shp:
     output:
         "data/islands_shp/municipios.shp",
         "data/islands_shp/eennpp.shp",
-        "data/islands_shp/ZEC.shp"
+        "data/islands_shp/ZEC.shp",
+        "data/islands_shp/Malla_5x5_tierra_c.shp"
     conda:
         "code/enviroments/env.yml"
     shell:
@@ -72,7 +72,8 @@ rule download_biota_data:
         bash_script = "code/bash/03download_biota_data.sh"
     output:
         "data/biota/raw/biota_species.csv", 
-        "data/biota/raw/centinela_species.csv" 
+        "data/biota/raw/centinela_species.csv",
+        "data/biota/raw/exos_species.csv" 
     conda:
         "code/enviroments/env.yml"
     shell:
@@ -103,7 +104,9 @@ rule process_biota_data:
         r_script = "code/R/08process_biota_data.R",
         biota_file = "data/biota/raw/biota_species.csv"
     output:
-        "data/biota/processed/biota_data_processed.tsv" 
+        "data/biota/processed/biota_data_processed.tsv",
+        "data/biota/processed/centinela_data_processed.tsv",
+        "data/biota/processed/exos_data_processed.tsv"
     conda:
         "code/enviroments/env.yml"
     shell:
