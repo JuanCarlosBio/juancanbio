@@ -15,7 +15,7 @@ github_repo: https://github.com/JuanCarlosBio/BiodiversidadGJC
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="figures/GC_mapa.png">
+<link rel="icon" href="figures/logo/logo_color.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
