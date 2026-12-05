@@ -286,7 +286,7 @@ Fundación y Gestión y Planeamiento Territorial y Medioambiental
 
 <center>
 
-# **CONTACTA**
+# **<img src="figures/logo/logo_color.png" style="height: 90px; vertical-align: middle;"> CONTACTA***
 
 </center>
 

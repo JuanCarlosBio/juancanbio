@@ -179,16 +179,40 @@ map
 
 <hr style="border: 0.5px solid lightgray;">
 
-<footer style="text align: center; margin-top: 20px; font-size: small; color: white">
+<footer style="text-align: left; margin-top: 20px; font-size: small; color: white">
 
 <style>
   .footer-banner a {
-    color: #4ade80; /* Verde claro legible sobre fondo #044F97 */
+    color: #4ade80;
     text-decoration: none;
   }
+
   .footer-banner a:hover {
     color: #86efac;
     text-decoration: underline;
+  }
+
+  .footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    width: 90px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 600px) {
+    .footer-content {
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      width: 70px;
+    }
   }
 </style>
 
@@ -199,8 +223,26 @@ border-radius: 15px;
 width: 100%;
 box-sizing: border-box;
 ">
+
+  <div class="footer-content">
+
+<div style="flex: 1;">
+
 <p><em>Última actualización el `r format(lubridate::today(), "%d/%m/%Y")`</em></p>
-<p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`) por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
-<p>Puede ser interesante: [Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
-<p><u>Contacta conmigo:</u> [**&#x2709; CONTACTO**](./contact.html)</h4></p>
+
+<p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`)
+  por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
+
+<p>Puede ser interesante:
+[Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
+
+<p><u>Contacta conmigo:</u>
+[**&#x2709; CONTACTO**](./contact.html)</p>
+
 </div>
+
+<img src="figures/logo/logo_blanco.png" class="footer-logo">
+
+  </div>
+</div>
+</footer>
