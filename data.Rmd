@@ -145,13 +145,54 @@ Se muestran el número de observaciones a las que he podido identificar (o inten
 
 ## Número de especies de Metazoos y Plantas Clasificadas:    
 
-En el siguiente gráfico se muestran en concreto, el número de especies que representan mis observaciones. Por el momento, sólo identifico especies de animales y plantas. 
+En el siguiente gráfico se muestran en concreto, el número de especies que representan mis observaciones. Por el momento, sólo identifico especies de animales tanto invertebrados como vertebrados y plantas vasculares. 
 
 <center>
 
 <div style="figures/n_plantae_metazoa.png">
   <img 
     src="figures/n_plantae_metazoa.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
+
+</center>
+
+## Comparación entre mi web y BIOCAN (BIOTA)
+
+Se compara el número de especies identificadas en este proyecto con el total de especies recogidas en BIOTA, la base de datos de biodiversidad de Canarias. Quizás algún día consiga reducir la diferencia entre ambos inventarios; mientras tanto, esta es mi pequeña contribución al conocimiento de la biodiversidad de nuestras islas.
+
+No obstante, considero que el valor de estas observaciones no reside únicamente en cuántas especies se han conseguido identificar o en qué medida se aproxima el inventario al de BIOTA. Cada observación aporta información sobre la presencia y distribución de las especies, por lo que registrar incluso aquellas que ya están ampliamente documentadas supone una contribución importante. Al fin y al cabo, el conocimiento de nuestra biodiversidad también se construye mediante la participación ciudadana y la acumulación de observaciones a lo largo del tiempo.
+
+Ahora bien, viendo este gráfico, me motiva a identificar varias especies de la comunidad. 
+
+<div style="figures/domain_biota_biodiversidadgjc.png">
+  <img 
+    src="figures/domain_biota_biodiversidadgjc.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -276,6 +317,12 @@ La clasificación de las especies además de la información del buscador Biota,
 
 # **Número de especies por isla**
 
+## Número de especies de por isla
+
+### *Gráfico general de especies por isla*
+
+En el siguiente gráfico se muestran las especies que he identificado por isla, si se ve una representación de la isla de Gran Canaria, es porque soy de este lugar. Inicialmente este proyecto iba para ser de esta isla, pero he acabado ampliando mis horizontes a otras islas.
+
 <div style="figures/plot_species_per_islands.png">
   <img 
     src="figures/plot_species_per_islands.png"
@@ -307,7 +354,9 @@ La clasificación de las especies además de la información del buscador Biota,
               border-radius:5px;">
 </div>
 
-## Número de especies de animales y plantas por isla
+### *Gráfico general de especies por isla*
+
+Mismo gráfico que el anterior, pero se separan las especies según su dominio.
 
 <div style="figures/plot_species_per_islands_type.png">
   <img 
@@ -502,17 +551,30 @@ function openImage(src) {
 }
 </script>
 
-<div style="text-align: center;">
-<button class="button" onclick="window.location.href='./'">INICIO</button>
-<button class="button" onclick="window.location.href='./species'">MAPA INTERACTIVO E INVENTARIO</button>
+<hr style="border: 0.5px solid lightgray;">
+
+<footer style="text align: center; margin-top: 20px; font-size: small; color: white">
+
+<style>
+  .footer-banner a {
+    color: #4ade80; /* Verde claro legible sobre fondo #044F97 */
+    text-decoration: none;
+  }
+  .footer-banner a:hover {
+    color: #86efac;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="footer-banner" style="
+background-color: #044F97;
+padding: 15px;
+border-radius: 15px;
+width: 100%;
+box-sizing: border-box;
+">
+<p><em>Última actualización el `r format(lubridate::today(), "%d/%m/%Y")`</em></p>
+<p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`) por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
+<p>Puede ser interesante: [Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
+<p><u>Contacta conmigo:</u> [**&#x2709; CONTACTO**](./contact.html)</h4></p>
 </div>
-
-
-
-<footer style="text align: center; margin-top: 20px; font-size: small; color: gray">
-  <hr>
-  <p><em>Última actualización el `r format(lubridate::today(), "%d/%m/%Y")`</em></p>
-  <p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`) por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
-  <p>Puede ser interesante: [Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
-  <p><h4><u>Contacta conmigo:</u>[**&#x2709; GMAIL**](mailto:`r rmarkdown::metadata$email_adress`)</h4></p>
-</footer>

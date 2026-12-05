@@ -1,16 +1,18 @@
 name: "BiodiversidadGJC"
 
 navbar:
-  title: "BiodiversidadGJC"
+  title: "BIODIVERSIDADGJC"
   type: inverse
   right:
-    - text: "Inicio"
+    - text: "INICIO"
       href: index.html
-    - text: "Mapa"
-      href: species.html
-    - text: "Estadísticas"
+    - text: "VISOR"
+      href: visor.html
+    - text: "INVENTARIO"
+      href: inventario.html
+    - text: "ESTADÍSTICAS"
       href: data.html
-    - text: "Contacto"
+    - text: "CONTACTO"
       href: contact.html
 
 output:

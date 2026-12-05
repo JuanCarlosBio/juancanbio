@@ -134,12 +134,14 @@ map <- leaflet() |>
                              glue("<br>> {protected_species$species}"),
                              "</p>") |> 
                 lapply(htmltools::HTML),
-              popupOptions = labelOptions(
-                style = list("font-weight" = "normal",
-                             padding = "3px 8px"),
-                textsize = "10px",
-                direction = "auto"
-              ),              
+              popupOptions = popupOptions(
+                style = list(
+                  "font-weight" = "normal",
+                  "padding" = "3px 8px",
+                  "font-size" = "10px"
+                ),
+                maxHeight = 220
+              ),           
               highlightOptions = highlightOptions(weight = 5,
                                                   color = "#666",
                                                   fillOpacity = .7,

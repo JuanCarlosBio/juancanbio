@@ -31,8 +31,10 @@ rule targets:
         "figures/plot_observations.png",
         "figures/plot_gc_species_pne.png",
         "figures/gc_grid_plot.png",
+        "figures/domain_biota_biodiversidadgjc.png",
         "index.html",
-        "species.html",
+        "visor.html",
+        "inventario.html",
         "data.html",
         "contact.html"
 
@@ -179,7 +181,8 @@ rule figures_and_stats:
         script_r_protectd_areas = "code/R/13protected_areas_statistics.R",
         gc_muni_shp = "data/gran_canaria_shp/gc_muni.shp",
         gc_pne_shp = "data/gran_canaria_shp/gc_pne.shp",
-        species = "data/species/processed/species_data_base.csv"
+        species = "data/species/processed/species_data_base.csv",
+        biota = "data/biota/processed/biota_data_processed.tsv"
     output:
         "figures/GC_mapa.png",
         "figures/n_plantae_metazoa.png",
@@ -189,7 +192,8 @@ rule figures_and_stats:
         "figures/plot_species_per_islands_type.png",
         "figures/plot_observations.png",
         "figures/plot_gc_species_pne.png",
-        "figures/gc_grid_plot.png"
+        "figures/gc_grid_plot.png",
+        "figures/domain_biota_biodiversidadgjc.png"
     conda:
         "code/enviroments/env.yml"
     shell:
@@ -201,9 +205,11 @@ rule figures_and_stats:
 rule webpage_html:
     input:
         rmd_index = "index.Rmd",
-        rmd_species = "species.Rmd",
+        rmd_visor = "visor.Rmd",
+        rmd_inventario = "inventario.Rmd",
         rmd_data = "data.Rmd",
         rmd_contact = "contact.Rmd",
+        site_yml = "_site.yml",
         r_script_process_layers = "code/R/07process_map_layers.R",
         r_script_mapping = "code/R/plot_species.R",
         py_pns_info_script = "code/python/02protected_natural_spaces_info.py",
@@ -219,7 +225,8 @@ rule webpage_html:
         tables = "code/R/10tables.R"
     output:
         "index.html",
-        "species.html",
+        "visor.html",
+        "inventario.html",
         "data.html",
         "contact.html"
     conda:
@@ -227,7 +234,8 @@ rule webpage_html:
     shell:
         """
         R -e "rmarkdown::render('{input.rmd_index}')"
-        R -e "rmarkdown::render('{input.rmd_species}')"
+        R -e "rmarkdown::render('{input.rmd_visor}')"
+        R -e "rmarkdown::render('{input.rmd_inventario}')"
         R -e "rmarkdown::render('{input.rmd_data}')"
         R -e "rmarkdown::render('{input.rmd_contact}')"
         """  

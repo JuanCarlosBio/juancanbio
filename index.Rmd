@@ -125,7 +125,7 @@ body {
 background:
 linear-gradient(rgba(255, 255, 255, 0.75),
 rgba(255, 255, 255, 0.75)),
-url('images/background/philanthus triangulum.jpg') center/cover no-repeat;
+url('figures/background/philanthus triangulum.jpg') center/cover no-repeat;
 background-color: #ffffff;
 padding: 15px;
 border-radius: 15px;
@@ -202,7 +202,11 @@ Estas fuentes permiten complementar los registros fotográficos con información
 
 <br>
 
-## <strong>MAPAS INTERACTIVOS CON LOS ORGANISMOS</strong> (inventario) 🗺️️
+<center>
+
+## <strong>VISOR CON LOS ORGANISMOS</strong> 🗺️️
+
+</center>
 
 ### **Documento las siguientes especies:** 
 
@@ -216,36 +220,94 @@ metazoa <- nrow(filter(num_species_domain, domain == "Metazoa"))
 plantae <- nrow(filter(num_species_domain, domain == "Plantae"))
 ```
 
-<table style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 10px 0; color: black;">
-  <tr>
-    <td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(255, 241, 240, 0.80)), url('images/background/cerceris.jpg') center/cover no-repeat; background-color: #FFF1F0;">
-      <center><strong><span style="color: #870909;"><u>ANIMALES</u></span></strong> 🐌 🐜</center><br>
-      Especies de <u>invertebrados</u> y <u>vertebrados</u> terrestres.
-      <br><br>
-      En total <strong><u>`r metazoa`</u></strong> especies de animales identificadas.
-    </td>
-    <td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(255, 241, 240, 0.80)), url('images/background/taginaste rojo.jpg') center/cover no-repeat; background-color: #F0F7EE;">
-      <center><strong><span style="color: green;"><u>FLORA y VEGETACIÓN</u></span></strong> 🌺</center><br>
-      Principalmente <u>fanerógamas</u> y de <u>criptógamas</u> helechos, pero me gustaría hacerlo también de <u>briófitos</u>.
-      <br><br>
-      En total <strong><u>`r plantae`</u></strong> especies de plantas identificadas.
-    </td>
-  </tr>
+<table style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 10px 20px; color: black;">
+<tr>
+<td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(255, 241, 240, 0.80)), url('figures/background/cerceris.jpg') center/cover no-repeat; background-color: #FFF1F0;">
+<center><strong><span style="color: #870909;"><u>ANIMALES</u></span></strong> 🐜🐦 </center><br>
+Especies de <u>invertebrados</u> y <u>vertebrados</u> terrestres.
+<br>
+En total <strong><u>`r metazoa`</u></strong> especies de animales identificadas.
+<div style="text-align: center;">
+<button class="button" onclick="window.location.href='./visor'">VISOR</button>
+</div>
+</td>
+<br>
+<td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(255, 241, 240, 0.80)), url('figures/background/taginaste rojo.jpg') center/cover no-repeat; background-color: #F0F7EE;">
+<center><strong><span style="color: green;"><u>FLORA y VEGETACIÓN</u></span></strong> 🌺</center><br>
+Principalmente <u>fanerógamas</u> y de <u>criptógamas</u> helechos, pero me gustaría hacerlo también de <u>briófitos</u>.
+<br>
+En total <strong><u>`r plantae`</u></strong> especies de plantas identificadas.
+<div style="text-align: center;">
+<button class="button" onclick="window.location.href='./visor'">VISOR</button>
+</div>
+</td>
+</tr>
+<!-- Segunda fila -->
+<tr>
+<td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 248, 230, 0.80),rgba(255, 248, 230, 0.80)), url('figures/background/hongo.jpg') center/cover no-repeat; background-color: #eee4ff;">
+
+<center>
+<strong><span style="color: #8b1367;"><u>HONGOS</u></span></strong> 🍄
+</center>
+<br>
+¿Especies de hongos identificadas en el archipiélago?
+<br>
+Próximamente...
+<div style="text-align: center;">
+<button class="button" onclick="window.location.href='./visor'">VISOR</button>
+</div>
+</td>
+
+<td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(240, 245, 255, 0.80),rgba(240, 245, 255, 0.80)), url('figures/background/microalgas.jpg') center/cover no-repeat; background-color: #F0F5FF;">
+
+<center>
+<strong><span style="color: #254D75;"><u>MICROORGANISMOS</u></span></strong> 🦠
+</center>
+<br>
+También tengo pensado hacer algo con respecto a microorganismos en un futuro!
+<br>
+Basado en mi canal de YouTube:
+<strong>
+<u>
+<a href="https://www.youtube.com/@BioFrikadas" target="_blank" style="color: inherit; text-decoration: none;">
+@BioFrikadas
+</a>
+</u>
+</strong>
+<div style="text-align: center;">
+<button class="button" onclick="window.location.href='./visor'">VISOR</button>
+</div>
+</td>
+</tr>
 </table>
 
 <p>
-
 </p>
 
-<div style="text-align: center;">
-<button class="button" onclick="window.location.href='./species'">MAPA INTERACTIVO E INVENTARIO</button>
-<button class="button" onclick="window.location.href='./data'">DATOS/ESTADÍSTICAS</button>
-</div>
+<hr style="border: 0.5px solid lightgray;">
 
-<footer style="text align: center; margin-top: 20px; font-size: small; color: gray">
-  <hr>
-  <p><em>Última actualización el `r format(lubridate::today(), "%d/%m/%Y")`</em></p>
-  <p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`) por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
-  <p>Puede ser interesante: [Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
-  <p><h4><u>Contacta conmigo:</u>[**&#x2709; GMAIL**](mailto:`r rmarkdown::metadata$email_adress`)</h4></p>
-</footer>
+<footer style="text align: center; margin-top: 20px; font-size: small; color: white">
+
+<style>
+  .footer-banner a {
+    color: #4ade80; /* Verde claro legible sobre fondo #044F97 */
+    text-decoration: none;
+  }
+  .footer-banner a:hover {
+    color: #86efac;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="footer-banner" style="
+background-color: #044F97;
+padding: 15px;
+border-radius: 15px;
+width: 100%;
+box-sizing: border-box;
+">
+<p><em>Última actualización el `r format(lubridate::today(), "%d/%m/%Y")`</em></p>
+<p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`) por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
+<p>Puede ser interesante: [Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
+<p><u>Contacta conmigo:</u> [**&#x2709; CONTACTO**](./contact.html)</h4></p>
+</div>

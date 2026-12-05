@@ -95,7 +95,7 @@ plot_species_per_islands_type <- species_per_islands_type |>
   scale_y_continuous(expand = expansion(0),
                      limits = c(0, y_species_per_islands_axis)) +
   labs(
-    title = "Número de especies de <span style = 'color: #870909'>animales</span> y <span style = 'color: forestgreen'>plantas</span> por islas",
+    title = "Número de especies de <span style = 'color: #870909'>animales</span> y <span style = 'color: forestgreen'>plantas</span> por isla",
     y = "Número de especies",
     x = "Isla de procedencia"
   ) +

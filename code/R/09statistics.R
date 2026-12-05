@@ -9,6 +9,7 @@ suppressMessages(suppressWarnings({
   library(ggtext)
   library(sf)
   library(gt)
+  library(glue)
 }))
 
 ##----------------------------------------------------------------------------#
@@ -18,6 +19,9 @@ suppressMessages(suppressWarnings({
 ## Loading the data ##
 exif_data_ai <- read_tsv("data/species/raw/raw_dropbox_links_metazoa_content.tsv")
 exif_data_fv <- read_tsv("data/species/raw/raw_dropbox_links_plantae_content.tsv")
+
+## loading Biota processed data
+biota <- read_tsv("data/biota/processed/biota_data_processed.tsv")
 
 # invertebrates <- read_tsv("data/species/processed/coord_invertebrates.tsv")
 # plantae <- read_tsv("data/species/processed/coord_plantae.tsv") 
@@ -190,6 +194,128 @@ metazoa_plantae_plot <- plad_invdp |>
 
 ggsave(plot= metazoa_plantae_plot, 
        "figures/n_plantae_metazoa.png",
+       width = 8, height = 5)  
+
+
+## Comprobación de los grupos principales de animales y plantas y su
+## representación con respecto a biota
+
+## 1º con animales:
+
+n_biota_phylo <- biota %>%
+  filter(domain == "Metazoa") %>%
+  group_by(phylo) %>%
+  count() %>%
+  ungroup() 
+
+n_biodiversidadgjc_phylo <- species %>% 
+  filter(domain == "Metazoa") %>%
+  group_by(phylo, scientific_name) %>%
+  count() %>%
+  ungroup() %>%
+  count(phylo)
+
+## 2º con plantas:
+
+n_biota_division <- biota %>%
+  filter(domain == "Plantae") %>%
+  group_by(division) %>%
+  count() %>%
+  ungroup() %>%
+  drop_na()
+
+n_biodiversidadgjc_division <- species %>% 
+  filter(domain == "Plantae") %>%
+  group_by(division, scientific_name) %>%
+  count() %>%
+  ungroup() %>%
+  count(division)
+
+## Comparción entre las especies que he clasificado, con el total de especies
+## del Banco de Biodiversidad de Canarias
+
+n_biota_dominio <- biota %>%
+  select(domain) %>%
+  count(domain) %>%
+  rename(n_biota = n)
+
+n_biodiversidadgjc_dominio <- species %>% 
+  group_by(scientific_name, domain) %>%
+  count() %>%
+  ungroup() %>%
+  count(domain) %>%
+  rename(n_biodiversidadgjc = n)
+
+n_domain_joined <- inner_join(n_biota_dominio, 
+                              n_biodiversidadgjc_dominio, 
+                              by = "domain") %>%
+  pivot_longer(-domain, 
+               names_to = "datos",
+               values_to = "num") %>%
+  group_by(domain) %>%
+  mutate(
+    datos = case_when(
+      datos == "n_biota" ~ "Biota",
+      datos == "n_biodiversidadgjc" ~ "Mis datos"
+    ),
+    per = case_when(
+      datos == "Biota" ~ 100,
+      datos == "Mis datos" ~ num/sum(num)*100),
+    label = glue("{round(per,2)}% ({round(num,2)})")
+  ) 
+  
+
+plot_domain_biota_biodiversidadgjc <- n_domain_joined %>%
+  mutate(datos = factor(
+    datos,
+    levels = c("Mis datos", "Biota")
+  )) %>%
+  ggplot(aes(domain, per, fill = datos)) +
+  geom_col(position = position_dodge(.8), 
+           color = "black", 
+           size = 2, 
+           width = .5) + 
+geom_text(aes(domain, per, label = label),
+             color = "black", 
+             fontface = "bold",
+             size=5, 
+             show.legend = FALSE,
+             vjust = -.5,
+          position = position_dodge(.8)) + 
+  scale_y_continuous(
+    expand = expansion(0),
+    limits = c(0, 120),
+    breaks = seq(0, 100, 25)
+  ) +
+  labs(
+    title = "Comparación de mis datos con el total de BIOCAN",
+    fill = NULL,
+    x = "Dominio",
+    y = "Porcentaje"
+  ) +
+  scale_fill_manual(values = c("green2", "red")) +
+  theme_classic() +
+  theme(
+    plot.background = element_rect(fill = "transparent", color = "transparent"),
+    panel.background = element_rect(fill = "transparent", color = "transparent"),
+    plot.title = element_markdown(face = "bold", size = 18, hjust = .5, 
+                                  margin = margin(b = .5, unit = "cm")),
+    plot.subtitle = element_markdown(face = "bold", size = 16, hjust = .5, 
+                                     margin = margin(b = .75, unit = "cm")), 
+    axis.title = element_text(face = "bold", size = 18),
+    axis.title.x = element_text(margin = margin(t = .5, unit = "cm")), 
+    axis.title.y = element_text(margin = margin(r = .5, unit = "cm")),     
+    axis.text = element_text(face = "bold", size = 14),
+    axis.text.x = element_markdown(),
+    axis.line = element_line(linewidth = 1.5), 
+    axis.ticks = element_blank(),
+    legend.position = "top",
+    legend.background = element_rect(fill = "transparent", 
+                                     color = "transparent")
+  ) 
+  
+ggsave(plot= plot_domain_biota_biodiversidadgjc, 
+       "figures/domain_biota_biodiversidadgjc.png",
        width = 8, height = 5)  
 
 ##----------------------------------------------------------------------------#

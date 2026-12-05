@@ -214,7 +214,7 @@ body {
 
 <center>
 
-# **Sobre mí**
+# **SOBRE MÍ**
 
 <hr style="border: 1px solid #317EAC;"></hr>
 
@@ -222,38 +222,57 @@ body {
 
 <div class="about-container">
 <div class="about-text">
-<p>Soy Biólogo, empecé mis estudios en la Universidad de Salamanca (USAL),pero terminé mis estudios en la Universidad de La Laguna (ULL) en Tenerife en 2022.</p>
+
 <p>
+
+Soy Biólogo, empecé mis estudios en la Universidad de Salamanca (USAL), y me gradué en 2022 en la Universidad de La Laguna (ULL), Tenerife.
+
+</p>
+
+<p>
+
 Tras realizar mi Trabajo de Fin de Grado en el análisis estadístico
 de tortugas marinas, me interesó mucho el uso de tecnologías para
 realizar investigación de fauna y flora mediante el análisis de
-datos y la creación de bases de datos, lo que me motivó a graduarme
+datos y la creación de bases de datos. Esto me motivó a graduarme
 en un máster oficial de Bioinformática, impartido por la Universidad
 Internacional de Valencia (VIU).
+
 </p>
+
 <p>
+
 Principalmente, mi experiencia hasta ahora ha estado relacionada
 con la gestión ambiental y la conservación de la biodiversidad.
 Comencé mi trayectoria como técnico superior biólogo en el Servicio
-Técnico de Medio Ambiente del Cabildo de Gran Canaria.
+Técnico de Medio Ambiente del Cabildo de Gran Canaria, lo que me enamoró este sector...  
+
 </p>
+
 <p>
-Esta experiencia, al implicar numerosas salidas de campo, me dio
-la oportunidad de crear esta web, que consiste en el desarrollo
+
+Esta experiencia, al implicar numerosas salidas de campo, me motivó a crear esta web, que consiste en el desarrollo
 de una base de datos personal de especies, originalmente centrada
 en Gran Canaria, pero que he acabado ampliando a otras islas.
+
 </p>
+
 <p>
 Posteriormente, he continuado mejorando este proyecto y ampliando
 mis conocimientos tras mi paso por entidades como Loro Parque
 Fundación y Gestión y Planeamiento Territorial y Medioambiental
-(GESPLAN), donde actualmente trabajo como Técnico Superior Biólogo
-de proyecto.
+(GESPLAN), lo cual detallo en mi cuenta de Linkedin.
+
+<br>
+
+<center>
+<h4><strong><i>Esta es mi pequeña contribución a la Biodiversidad de Canarias</i></strong></h4>.
+</center>
 </p>
 </div>
 
 <div class="about-image">
-<img src="https://media.licdn.com/dms/image/v2/D4E03AQGQIMtbvyImFQ/profile-displayphoto-scale_200_200/B4EaIDmnMsHUAc-/0/1795356784790?e=1796860800&v=beta&t=kteViPLb6rwlPfY97jsJX1ncTlAAG2NX7UGDVAbemNk"
+<img src="https://media.licdn.com/dms/image/v2/D4E03AQFYKJEXvGAO5A/profile-displayphoto-crop_800_800/B4EaJGNDRvJ8AM-/0/1796474157158?e=1798070400&v=beta&t=7e76M07LMIKGWdSZ1vbQaQBWPkqQBra9H0WV9Vi90a8"
      alt="Juan Carlos García Estupiñán">
 <p>
 <a href="https://www.linkedin.com/in/jcgarciaestupi%C3%B1an/"
@@ -271,7 +290,7 @@ de proyecto.
 
 </center>
 
-Pon tus datos en caso de que quieras contactar! (En proceso... puedes escribirme al siguiente email: [jcge97@gmail.com](mailto:`r rmarkdown::metadata$email_adress`))
+Pon tus datos en caso de que quieras contactar! 
 
 <div class="contact-container">
 <form action="https://formsubmit.co/jcge97@gmail.com" method="POST">

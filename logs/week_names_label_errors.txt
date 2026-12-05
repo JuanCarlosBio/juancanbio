@@ -6,5 +6,5 @@
 [1] "=============================================================="
 [1] ">>> THIS ARE THE ERRORS THAT YOU HAVE HAD IN METAZOA THIS WEEK"
 [1] "=============================================================="
-      id filename_ok filename_pieces
-1 ME0016       FALSE               5
+[1] id              filename_ok     filename_pieces
+<0 rows> (or 0-length row.names)

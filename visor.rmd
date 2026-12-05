@@ -115,7 +115,7 @@ body {
 
 <center>
 
-# **Mapa de especies de <u><span style='color: green'>PLANTAS</span> y <span style='color:  #870909'>ANIMALES</span></u> de Canarias** 
+# **<u>VISOR DE ESPECIES</u>**
 
 <hr style="border: 1px solid #317EAC;">
 
@@ -125,7 +125,7 @@ body {
 background:
   linear-gradient(rgba(255, 255, 255, 0.75),
                   rgba(255, 255, 255, 0.75)),
-  url('images/background/teide.jpg') center/cover no-repeat;
+  url('figures/background/teide.jpg') center/cover no-repeat;
 background-color: #ffffff;
 padding: 15px;
 border-radius: 15px;
@@ -133,7 +133,7 @@ width: 100%;
 box-sizing: border-box;
 ">
 
-Mapa interactivo formado por varias capas:
+**Visor geoespacial** formado por varias capas:
 
 <table style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 10px 0; color: black;">
   <tr>
@@ -177,47 +177,30 @@ map
 
 <br>
 
-### **MI INVENTARIO DE ESPECIES**
+<hr style="border: 0.5px solid lightgray;">
 
-<div style="
-background:
-  linear-gradient(rgba(255, 255, 255, 0.75),
-                  rgba(255, 255, 255, 0.75)),
-  url('images/background/coronaforestal.jpg') center/cover no-repeat;
-background-color: #fff3d8;
+<footer style="text align: center; margin-top: 20px; font-size: small; color: white">
+
+<style>
+  .footer-banner a {
+    color: #4ade80; /* Verde claro legible sobre fondo #044F97 */
+    text-decoration: none;
+  }
+  .footer-banner a:hover {
+    color: #86efac;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="footer-banner" style="
+background-color: #044F97;
 padding: 15px;
 border-radius: 15px;
 width: 100%;
 box-sizing: border-box;
 ">
-
-<strong>Esta es una tabla con todas las especies que he identificado hasta la fecha.</strong> 
-
-<i>Busca filtrando en la tabla las especies o campos (*"<u>search</u>"*):</i>
-
-* <strong><u>Truco</u></strong>: puedes buscar por palabras clave, como <i>"especies nativa"</i>...
-
-* También puedes usar los <u>buscadores encima de cada columna</u> para una búsqueda más específica.
-
-```{r, echo = FALSE, message = FALSE, warning=FALSE}
-source("code/R/10tables.R")
-gt_species
-```
-
+<p><em>Última actualización el `r format(lubridate::today(), "%d/%m/%Y")`</em></p>
+<p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`) por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
+<p>Puede ser interesante: [Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
+<p><u>Contacta conmigo:</u> [**&#x2709; CONTACTO**](./contact.html)</h4></p>
 </div>
-
-<br>
-
-<div style="text-align: center;">
-<button class="button" onclick="window.location.href='./'">INICIO</button>
-<!--<button class="button" onclick="window.location.href='./invertebrates'">MAPA INVERTEBRADOS</button>-->
-<button class="button" onclick="window.location.href='./data'">DATOS/ESTADÍSTICAS</button>
-</div>
-
-<footer style="text align: left; margin-top: 20px; font-size: small; color: gray">
-  <hr>
-  <p><em>Última actualización el `r format(lubridate::today(), "%d/%m/%Y")`</em></p>
-  <p>Sitio [<u>**desarrollado**</u>](`r rmarkdown::metadata$github_repo`) por [<u>**Juan Carlos García Estupiñán**</u>](`r rmarkdown::metadata$github`)</p>
-  <p>Puede ser interesante: [Inventario de especies de cada Espacio Natural Protegido](https://juancarlosbio.github.io/inventario_especies_enp/)</p>
-  <p><h4><u>Contacta conmigo:</u>[**&#x2709; GMAIL**](mailto:`r rmarkdown::metadata$email_adress`)</h4></p>
-</footer>

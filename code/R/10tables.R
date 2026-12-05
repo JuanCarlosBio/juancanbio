@@ -22,13 +22,27 @@ url_biota <- "https://www.biodiversidadcanarias.es/biota/especie/"
 
 table_species <- species %>%
     drop_na(scientific_name) %>%
-    mutate(name = ifelse(is.na(name), "-", as.character(name)),
-           division = str_to_title(division)) %>%
+    mutate(
+        name = ifelse(is.na(name), "-", as.character(name)),
+        division = str_to_title(division),
+        isla_muni = case_when(
+            isla_muni == "GRAN CANARIA" ~ "GC",
+            isla_muni == "TENERIFE" ~ "TF",
+            isla_muni == "LA PALMA" ~ "LP",
+            isla_muni == "LA GOMERA" ~ "LG",
+            isla_muni == "EL HIERRO" ~ "EH",
+            isla_muni == "LANZAROTE" ~ "LZ",
+            isla_muni == "FUERTEVENTURA" ~ "FE",
+            TRUE ~ "-"
+        )
+    ) %>%
     group_by(scientific_name, name, id_biota, family,
-             endemicity, origin, isla_muni) %>%
-    count() %>%
-    arrange(scientific_name, family) %>%
-    select(-n)
+             endemicity, origin) %>%
+    summarise(
+        isla_muni = str_c(sort(unique(isla_muni)), collapse = ", "),
+        .groups = "drop"
+    ) %>%
+    arrange(scientific_name, family)
 
 gt_species <- table_species %>% 
     as_tibble() %>% 
@@ -40,7 +54,7 @@ gt_species <- table_species %>%
         align = "center"
     ) %>%
     tab_header(
-        title = md("**Tabla de las especies de especies**")
+        title = md("**Tabla con todas las especies**")
     ) %>%
     cols_label(
         scientific_name = md("**ESPECIE**"),
