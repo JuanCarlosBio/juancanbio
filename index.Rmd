@@ -1,5 +1,5 @@
 ---
-title: BiodiversidadGJC
+title: JuanCanBio
 author: Juan Carlos García Estupiñán
 
 output: 
@@ -8,7 +8,7 @@ output:
         
 email_adress: jcge97@gmail.com
 github: https://github.com/JuanCarlosBio/ 
-github_repo: https://github.com/JuanCarlosBio/BiodiversidadGJC
+github_repo: https://github.com/JuanCarlosBio/juancanbio
 ---
 
 ```{r setup, include=FALSE, echo = FALSE}
@@ -112,7 +112,7 @@ body {
 
 
 
-# <img src="figures/logo/favicon.png" alt="BiodiversidadGJC" style="height: 250px; width: auto; vertical-align: middle;">
+# <img src="figures/logo/logo_color.png" alt="BiodiversidadGJC" style="height: 250px; width: auto; vertical-align: middle;">
 
 <center>
 

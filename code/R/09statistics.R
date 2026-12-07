@@ -235,11 +235,13 @@ n_biodiversidadgjc_division <- species %>%
 ## del Banco de Biodiversidad de Canarias
 
 n_biota_dominio <- biota %>%
+  filter(medium == "Terrestre") %>%
   select(domain) %>%
   count(domain) %>%
   rename(n_biota = n)
 
 n_biodiversidadgjc_dominio <- species %>% 
+  filter(medium == "Terrestre") %>%
   group_by(scientific_name, domain) %>%
   count() %>%
   ungroup() %>%
@@ -289,6 +291,7 @@ geom_text(aes(domain, per, label = label),
   ) +
   labs(
     title = "Comparación de mis datos con el total de BIOCAN",
+    subtitle = "Por el momento solo comparo especies <span style='color: brown'>TERRESTRES</span>",
     fill = NULL,
     x = "Dominio",
     y = "Porcentaje"
@@ -300,7 +303,7 @@ geom_text(aes(domain, per, label = label),
     panel.background = element_rect(fill = "transparent", color = "transparent"),
     plot.title = element_markdown(face = "bold", size = 18, hjust = .5, 
                                   margin = margin(b = .5, unit = "cm")),
-    plot.subtitle = element_markdown(face = "bold", size = 16, hjust = .5, 
+    plot.subtitle = element_markdown(face = "bold", size = 13, hjust = .5, 
                                      margin = margin(b = .75, unit = "cm")), 
     axis.title = element_text(face = "bold", size = 18),
     axis.title.x = element_text(margin = margin(t = .5, unit = "cm")), 
