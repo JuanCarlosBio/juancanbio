@@ -11,6 +11,14 @@ eennpp <- st_read("data/gran_canaria_shp/gc_pne.shp")
 municipios <- st_read("data/gran_canaria_shp/gc_muni.shp")
 zec <- st_read("data/gran_canaria_shp/gc_zec.shp")
 
+eennpp <- st_set_crs(eennpp, 32628)
+municipios <- st_set_crs(municipios, 32628)
+zec <- st_set_crs(zec, 32628)
+
+eennpp <- st_transform(eennpp, 4326)
+municipios <- st_transform(municipios, 4326)
+zec <- st_transform(zec, 4326)
+
 ## How many species per islands do I have?
 
 ## Pictures
@@ -339,7 +347,7 @@ plot_gc_eennpp <- gc_eennpp %>%
   theme_map() +
   theme(
     plot.background = element_rect(color = "transparent", fill = "transparent"),
-    pannel.background = element_rect(color = "transparent", fill = "transparent")    
+    panel.background = element_rect(color = "transparent", fill = "transparent")    
   )
 
 gc_grid_plot <- plot_grid(plot_gc_species_pne_nombre, plot_gc_eennpp,
@@ -438,7 +446,7 @@ gc_zec_species <- gc_zec %>%
   theme_map() +
   theme(
     plot.background = element_rect(color = "transparent", fill = "transparent"),
-    pannel.background = element_rect(color = "transparent", fill = "transparent"),
+    panel.background = element_rect(color = "transparent", fill = "transparent"),
     legend.position = "Bottom"
   )
 

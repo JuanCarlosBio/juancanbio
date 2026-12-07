@@ -241,7 +241,7 @@ box-sizing: border-box;
 
 </div>
 
-<img src="figures/logo/logo_blanco.png" class="footer-logo">
+<img src="figures/logo/logo_blanco.jpg" class="footer-logo">
 
   </div>
 </div>

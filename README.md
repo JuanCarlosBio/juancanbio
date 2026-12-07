@@ -1,6 +1,6 @@
 # ***Página web de especies que encuentro por Canarias***.
 
-![](figures/logo/logo_color.png)
+![](figures/logo/logo_color.jpg)
 
 La idea es hacer una web con [***GitHub Pages***](https://pages.github.com/), para anotar observaciones de especies en visores geográficos (GIS), gráficos con estadísticas, e inventarios de especies con tablas interactivas.
 

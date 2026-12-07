@@ -15,7 +15,7 @@ github_repo: https://github.com/JuanCarlosBio/BiodiversidadGJC
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="figures/logo/logo_color.png">
+<link rel="icon" href="figures/logo/logo_color.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +112,7 @@ body {
 
 
 
-# <img src="figures/logo/logo_color.png" alt="BiodiversidadGJC" style="height: 250px; width: auto; vertical-align: middle;">
+# <img src="figures/logo/logo_color.jpg" alt="BiodiversidadGJC" style="height: 250px; width: auto; vertical-align: middle;">
 
 <center>
 
@@ -349,7 +349,7 @@ box-sizing: border-box;
 
 </div>
 
-<img src="figures/logo/logo_blanco.png" class="footer-logo">
+<img src="figures/logo/logo_blanco.jpg" class="footer-logo">
 
   </div>
 </div>

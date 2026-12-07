@@ -8,17 +8,20 @@ df_species = pd.read_csv("data/species/processed/coord_species.tsv",
 
 gc_pne = (
     gpd.read_file("data/gran_canaria_shp/gc_pne.shp")
-      .to_crs(4326)
+        .set_crs(epsg=32628)
+        .to_crs(4326)
   )
 
 gc_zec = (
     gpd.read_file("data/gran_canaria_shp/gc_zec.shp")
-      .to_crs(epsg = 4326)
+        .set_crs(epsg=32628)
+        .to_crs(epsg = 4326)
   )
 
 gc_muni = (
     gpd.read_file("data/gran_canaria_shp/gc_muni.shp")
-      .to_crs(epsg = 4326)
+        .set_crs(epsg=32628)
+        .to_crs(epsg = 4326)
 )
 
 # Create a geometry column from the latitude and longitude

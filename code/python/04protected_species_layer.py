@@ -7,8 +7,9 @@ df_species = pd.read_csv("data/species/processed/coord_species.tsv", delimiter="
 
 gc_grid_empty = (
     gpd.read_file("data/gran_canaria_shp/gc_grid_empty.shp")
-      .to_crs(epsg = 4326)
-  )
+      .set_crs(epsg=32628)
+      .to_crs(epsg=4326)
+)
 
 gc_pne = (
     gpd.read_file("data/gran_canaria_shp/gc_pne.shp")
