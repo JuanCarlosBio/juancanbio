@@ -19,7 +19,7 @@ documentation: https://github.com/JuanCarlosBio/BiodiversidadGJC/blob/main/docum
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="figures/logo/logo_color.jpg">
+<link rel="icon" href="figures/logo/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,7 +210,7 @@ box-sizing: border-box;
 
 </div>
 
-<img src="figures/logo/logo_blanco.jpg" class="footer-logo">
+<img src="figures/logo/logo_blanco.png" class="footer-logo">
 
   </div>
 </div>

@@ -15,7 +15,7 @@ github_repo: https://github.com/JuanCarlosBio/BiodiversidadGJC
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="figures/logo/logo_color.jpg">
+<link rel="icon" href="figures/logo/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,7 +288,7 @@ Fundación y Gestión y Planeamiento Territorial y Medioambiental
 
 <center>
 
-# **<img src="figures/logo/logo_color.jpg" style="height: 90px; vertical-align: middle;"> CONTACTA***
+# **<img src="figures/logo/logo_color.png" style="height: 90px; vertical-align: middle;"> CONTACTA***
 
 </center>
 

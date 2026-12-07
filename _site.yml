@@ -1,7 +1,7 @@
 name: "BiodiversidadGJC"
 
 navbar:
-  title: "JuanCarlosBIO"
+  title: "JuanCanBIO"
   type: inverse
   right:
     - text: "INICIO"
