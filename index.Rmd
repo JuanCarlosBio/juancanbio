@@ -142,7 +142,7 @@ gap: 20px;
 
 Esta web recoge registros fotográficos de flora y fauna de las Islas Canarias, inicialmente centrados en Gran Canaria 🏝️ y posteriormente ampliados al resto del archipiélago. Nace de mi interés por combinar el estudio de la biodiversidad con el análisis y la gestión de datos.
 
-Desde 2024, desarrollo una base de datos de biodiversidad canaria a partir de fotografías, procesadas mediante herramientas de software libre. El proyecto es reproducible y comparto el código en GitHub para facilitar que otras personas puedan replicarlo.
+Desde 2024, desarrollo una base de datos propia de biodiversidad canaria a partir de fotografías, procesadas mediante herramientas de software libre. El proyecto es reproducible y comparto el código en GitHub para facilitar que otras personas puedan replicarlo.
 
 Actualmente, las islas representadas y el número de especies registradas son:
 
@@ -159,9 +159,12 @@ species <- read_csv("data/species/processed/species_data_base.csv")
 
 ## We calculate the number of species / Island
 num_species_island <- species %>%
+  group_by(isla_muni, id_biota) %>%
+  count() %>%
+  ungroup() %>%
   group_by(isla_muni) %>%
   count() %>%
-  ungroup() 
+  ungroup()
 
 gc <- subset(num_species_island, isla_muni == "GRAN CANARIA")[,2]
 tf <- subset(num_species_island, isla_muni == "TENERIFE")[,2]
@@ -171,7 +174,7 @@ lz <- subset(num_species_island, isla_muni == "LANZAROTE")[,2]
 ```
 * Gran Canaria (`r gc`), Tenerife (`r tf`), Fuerteventura (`r fv`) y Lanzarote (`r lz`)
 
-* Las coordenadas se obtendrán ***in situ*** a partir de **fotografías** &#128247; 
+* Las coordenadas se obtienen ***in situ*** a partir de  los ***<u>EXIF</u>*** de las **fotografías** &#128247;. Los EXIF (*Exchangeable Image File Format*), son los metadatos guardados en el archivo de las imágenes, que aportan datos como las coordenadas GPS, tiempo de la toma de la foto, etc. 
 
 **Uso de bases de datos públicas**
 

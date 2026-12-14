@@ -64,9 +64,19 @@ map <- leaflet() |>
     providers$Esri.WorldImagery,
     options = providerTileOptions(minZoom = 8) 
   ) |>
-  addProviderTiles(
-    providers$CartoDB.VoyagerOnlyLabels,
-    options = providerTileOptions(minZoom = 10)   
+#  addProviderTiles(
+#    providers$CartoDB.VoyagerOnlyLabels,
+#    options = providerTileOptions(minZoom = 10)   
+#  ) |>
+  addTiles(
+    urlTemplate = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+    attribution = "Tiles &copy; Esri",
+    options = tileOptions(minZoom = 10)
+  ) |>
+  addTiles(
+    urlTemplate = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+    attribution = "Tiles &copy; Esri",
+    options = tileOptions(minZoom = 10)
   ) |>
   addPolygons(
     data = enp_map, 

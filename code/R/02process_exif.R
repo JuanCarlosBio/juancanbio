@@ -43,7 +43,7 @@ main <- read_and_processed_species_data <- function(path, id_specie_start)
         filter(
             !(str_detect(filename,  "NO CLASIFICADO")) & 
             str_detect(filename, id_specie_start) & 
-            str_count(filename, "-") == 5
+            str_count(filename, "-") == 8 
         ) |> 
         separate_wider_delim(
             gpsposition, 
@@ -60,31 +60,90 @@ main <- read_and_processed_species_data <- function(path, id_specie_start)
             names = c(
                "id", 
                "specie", 
-               "endemic_genus", 
-               "endemic_specie", 
-               "endemic_subspecie",
+               "estadio_biologico", 
+               "rastro", 
+               "vivo_muerto",
+               "sexo",
+               "estado",
+               "seguridad_identificacion",
                "id_biota"
             )
         ) |>
         mutate(
-    	endemic_genus = case_when(
-                endemic_genus == "eg_no" ~ "NO",
-                endemic_genus == "eg_si" ~ "SI",
-                !(endemic_subspecie == "eg_no") |
-                    !(endemic_subspecie == "eg_no") ~ "-"
+    	    estadio_biologico = case_when(
+                estadio_biologico == "" ~ "Indeterminado",
+                estadio_biologico == "adulto" ~ "Adulto",
+                estadio_biologico == "juvenil" ~ "Juvenil",
+                estadio_biologico == "larva" ~ "Larva",
+                estadio_biologico == "pupa" ~ "Pupa",
+                estadio_biologico == "huevo" ~ "Huevo",
+                estadio_biologico == "nido" ~ "Nido",
+                estadio_biologico == "no aplica" | 
+                    estadio_biologico == "no_aplica" ~ "No Aplica",
+                estadio_biologico == "se" ~ "Semilla",
+                estadio_biologico == "plantula" ~ "Plántula",
+                estadio_biologico == "bf" ~ "Botón Floral",
+                estadio_biologico == "fl" ~ "Flor",
+                estadio_biologico == "fr" ~ "Fruto",
+                estadio_biologico == "flfr" ~ "Flor y Fruto",
+                estadio_biologico == "bffl" ~ "Botón Floral y Flor",
+                estadio_biologico == "no" ~ "Sin flor ni fruto",
+                estadio_biologico == "cf" ~ "Cuerpo Fructífero",
+                TRUE ~ "Indeterminado"
     	    ),
-            endemic_specie = case_when(
-                endemic_specie == "ee_no" ~ "NO",
-                endemic_specie == "ee_si" ~ "SI",
-                !(endemic_subspecie == "ee_no") |
-                    !(endemic_subspecie == "ee_no") ~ "-"
+            rastro = case_when(
+                rastro == "muda" ~ "Muda",
+                rastro == "excr" ~ "Excremento",
+                rastro == "pluma" ~ "Pluma",
+                rastro == "obs" ~ "Observación",
+                rastro == "rastro" ~ "Rastro",
+                rastro == "seca" ~ "Planta Seca",
+                rastro == "semilla" ~ "Semilla o Fruto",
+                rastro == "no aplica" | 
+                    rastro == "no_aplica" ~ "No Aplica",
+                TRUE ~ "Indeterminado",
+                rastro == "" ~ "Indeterminado"
     	    ),
-            endemic_subspecie = case_when(
-                endemic_subspecie == "es_no" ~ "NO",
-                endemic_subspecie == "es_si" ~ "SI",
-                !(endemic_subspecie == "es_no") |
-                    !(endemic_subspecie == "es_no") ~ "-"
+            vivo_muerto = case_when(
+                vivo_muerto == "vivo" ~ "Vivo",
+                vivo_muerto == "muerto" ~ "Muerto",
+                vivo_muerto == "" ~ "Indeterminado",
+                TRUE ~ "Indeterminado"
     	    ),
+            sexo = case_when(
+                sexo == "ma" ~ "Macho",
+                sexo == "he" ~ "Hembra",
+                sexo == "no aplica" |
+                    sexo == "no_aplica" ~ "No Aplica",
+                sexo == "andm" ~ "Androginodioico Macho", 
+                sexo == "and" ~ "Androginodioico",
+                sexo == "dhe" ~ "Dioico Hembra",
+                sexo == "dma" ~ "Dioico Macho",
+                sexo == "din" ~ "Dioico Indeterminado",
+                sexo == "gdind" ~ "Ginodioico Indeterminado",
+                sexo == "gmind" ~ "Ginomonoico Indeterminado",
+                sexo == "her" ~ "Hermafrodita",
+                sexo == "mon" ~ "Monóico",
+                sexo == "pol" ~ "Polígamo",
+                sexo == "" ~ "Indeterminado",
+                TRUE ~ "Indeterminado"
+            ),
+            estado = case_when(
+                estado == "silv" ~ "Silvestre",
+                estado == "urb" ~ "Urbano",
+                estado == "plant" ~ "Plantado indeterminado",
+                estado == "plant_silv" ~ "Pantado Silvestre",
+                estado == "plant_urb" ~ "Plantado Urbano",
+                estado == "" ~ "Indeterminado",
+                TRUE ~ "Indeterminado"
+            ),
+            seguridad_identificacion = case_when(
+                seguridad_identificacion == "se" ~ "Seguridad Nivel 1 - Especie",
+                seguridad_identificacion == "sg" ~ "Seguridad Nivel 2 - Género",
+                seguridad_identificacion == "cs" ~ "Seguridad Nivel 3 - Probable",
+                seguridad_identificacion == "cd" ~ "Seguridad Nivel 4 - Dudoso",
+                TRUE ~ "Indeterminado"
+            ),
             gpsdatetime = ymd_hms(gpsdatetime),
             gpsdatetime = format(gpsdatetime, "%d/%m/%Y")) |> 
         inner_join(data_biota, ., by="id_biota") |> 

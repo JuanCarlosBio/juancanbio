@@ -60,7 +60,7 @@ function_download_images <- function(link_metazoa, link_plantae) {
 	                  ## cuantas carpetas tengamod en los metadatos/links_*
 		          list_sourcefile <- c(list_sourcefile, exif_file$sourcefile)
 		          list_filename <- c(list_filename, exif_file$filename)
-		          list_gpsdatetime <- c(list_gpsdatetime, exif_file$gpsdatetime)
+		          list_gpsdatetime <- c(list_gpsdatetime, exif_file$datetimeoriginal)
 		          list_gpsposition <- c(list_gpsposition, exif_file$gpsposition)
 		          list_gpsaltitude <- c(list_gpsaltitude, exif_file$gpsaltitude)
 

@@ -128,7 +128,7 @@ body {
 source("code/R/09statistics.R")
 ```
 
-Se muestran el número de observaciones a las que he podido identificar (o intentado lo mejor posibe) a nivel de especie. Es decir, no muestro el número de especies, si no el de mis observaciones, donde se puede repetir la misma especie varias veces.
+Se muestran el número de observaciones a las que he podido identificar a nivel de especie (con distintios niveles de seguridad). No se muestran el número de especies, si no el de observaciones (donde se puede repetir la misma especie varias veces).
 
 <center>
 
@@ -184,11 +184,11 @@ En el siguiente gráfico se muestran en concreto, el número de especies que rep
 
 ## Comparación entre mi web y BIOCAN (BIOTA)
 
-Se compara el número de especies identificadas en este proyecto con el total de especies recogidas en BIOTA, la base de datos de biodiversidad de Canarias. Quizás algún día consiga reducir la diferencia entre ambos inventarios; mientras tanto, esta es mi pequeña contribución al conocimiento de la biodiversidad de nuestras islas.
+Se compara el número de especies identificadas en este proyecto con el total de especies recogidas en BIOTA, la base de datos de biodiversidad de Canarias. Quizás algún día consiga reducir la diferencia entre ambos inventarios. Mientras tanto, esta es mi pequeña contribución al conocimiento de la biodiversidad de nuestras islas.
 
 No obstante, considero que el valor de estas observaciones no reside únicamente en cuántas especies se han conseguido identificar o en qué medida se aproxima el inventario al de BIOTA. Cada observación aporta información sobre la presencia y distribución de las especies, por lo que registrar incluso aquellas que ya están ampliamente documentadas supone una contribución importante. Al fin y al cabo, el conocimiento de nuestra biodiversidad también se construye mediante la participación ciudadana y la acumulación de observaciones a lo largo del tiempo.
 
-Ahora bien, viendo este gráfico, me motiva a identificar varias especies de la comunidad. 
+Ahora bien, viendo este gráfico, me motiva en seguir identificando especies de la comunidad, guardando una base de datos de fotografías de especies. 
 
 <div style="figures/domain_biota_biodiversidadgjc.png">
   <img 
@@ -223,23 +223,11 @@ Ahora bien, viendo este gráfico, me motiva a identificar varias especies de la 
 
 </center>
 
----
-
-## Tabla de la endemicidad de las especies de plantas y animales identificadas:
-
-En la siguiente tabla se muestra la endemicidad de las especies, sólo teniendo en cuenta su endemicidad en canarias (no en toda la macoronesia como en biota).
-
-```{r, echo = FALSE, message = FALSE, warning=FALSE}
-gt_endemism
-```
-
----
-
 ## Especies categorizadas según su *origen* y *protección*:
 
-A continuación, se muestran el número de especies según su clasificación, según sean nativas pero no protegidas, especies protegidas en canarias y especies.
+A continuación, se muestran el número de especies según su clasificación (nativas, especies protegidas y especies invasoras).
 
-La clasificación de las especies además de la información del buscador Biota, se basan en otras bases de datos
+La clasificación de las especies además de la información del buscador BIOTA, se basan en otras bases de datos, en concreto CENTINELA y EXOS también de BIOCAN.
 
 ### *Gráfico para las especies de animales:*
 
@@ -319,9 +307,11 @@ La clasificación de las especies además de la información del buscador Biota,
 
 ## Número de especies de por isla
 
+Originalmente, la base de datos iba a ser únicamente para la isla de Gran Canaria, pero con el tiempo, y por necesidades de la vida, en las que he tenido que ir a otras islas, ya sea por viajes o por trabajo, he decidido ampliar mis horizontes al resto de islas del archipiélago.
+
 ### *Gráfico general de especies por isla*
 
-En el siguiente gráfico se muestran las especies que he identificado por isla, si se ve una representación de la isla de Gran Canaria, es porque soy de este lugar. Inicialmente este proyecto iba para ser de esta isla, pero he acabado ampliando mis horizontes a otras islas.
+En el siguiente gráfico se muestran las especies que he identificado por isla, si se ve una sobrerepresentación de la isla de Gran Canaria, es porque soy de este lugar. 
 
 <div style="figures/plot_species_per_islands.png">
   <img 
