@@ -185,5 +185,10 @@ plantae <- main(
     id_specie_start="^PA"
     ) 
 
-rbind(metazoa, plantae) |>
+fungi <- main(
+    path="data/species/raw/raw_dropbox_links_fungi_content.tsv", 
+    id_specie_start="^FU"
+    )
+
+rbind(metazoa, plantae, fungi) |>
     readr::write_tsv("data/species/processed/coord_species.tsv")

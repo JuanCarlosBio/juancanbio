@@ -9,12 +9,12 @@ suppressMessages(suppressWarnings({
 ## Función para descargar las imágenes de los metadatos de los archivos CSV que 
 ## contienen los links de Dropbox.
 
-function_download_images <- function(link_metazoa, link_plantae) {
+function_download_images <- function(link_metazoa, link_plantae, link_fungi) {
 
 	## Primeto se descargarán las imágenes de plantas y posteriormente de los metazoos. 
 	## el iterador org = organism (organismo) 
 	#"dropbox_links_plantae", "dropbox_links_metazoa" 
-	for (org in c(link_metazoa, link_plantae)){
+	for (org in c(link_metazoa, link_plantae, link_fungi)) {
 
 		## Se descargarán las imágenes a partir de los links de los archivos de  metadata/
 		suppressMessages(suppressWarnings({
@@ -90,4 +90,4 @@ function_download_images <- function(link_metazoa, link_plantae) {
 
 }
 
-function_download_images("dropbox_links_plantae", "dropbox_links_metazoa")
+function_download_images("dropbox_links_plantae", "dropbox_links_metazoa", "dropbox_links_fungi")
