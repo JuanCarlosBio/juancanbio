@@ -185,7 +185,7 @@ plot_observations <- observations %>%
             size=4, 
             show.legend = FALSE,
             vjust = -.5) + 
-  facet_wrap(~isla_muni) +
+  facet_wrap(.~isla_muni) +
   scale_y_continuous(expand = expansion(0),
                      limits = c(0, 120),
                      breaks = seq(0,100, 25)) +

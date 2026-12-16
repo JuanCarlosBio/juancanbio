@@ -42,6 +42,7 @@ df_pne_processed <- df_pne_info |>
          codigo = str_replace(codigo, "^C-(\\d)$", "C-0\\1"))
 
 enp_map <- read_sf("data/gran_canaria_shp/gc_pne.shp") %>% 
+  st_set_crs(32628) %>%
   st_transform(map, crs = 4326) %>% 
   mutate(categoria = factor(categoria,
                             levels = c("Monumento Natural", 
@@ -64,8 +65,9 @@ protected_species <- read_sf("data/gran_canaria_shp/processed/protected_species_
             n = n())
 
 ## Crear una capa las zonas ZEC de Gran Canaria (IDECanarias)
-zec_map <- read_sf("data/gran_canaria_shp/gc_zec.shp") |> 
-  rename_all(tolower) |>
+zec_map <- read_sf("data/gran_canaria_shp/gc_zec.shp") %>%
+  rename_all(tolower) %>%
+  st_set_crs(32628) %>%
   st_transform(map, crs = 4326)
 
 ## Definir los colores para los ENPs
