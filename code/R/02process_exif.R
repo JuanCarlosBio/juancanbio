@@ -41,7 +41,6 @@ main <- read_and_processed_species_data <- function(path, id_specie_start)
             filename = str_replace(filename, pattern = ".jpg", replacement = "")
         ) |>
         filter(
-            !(str_detect(filename,  "NO CLASIFICADO")) & 
             str_detect(filename, id_specie_start) & 
             str_count(filename, "-") == 8 
         ) |> 
@@ -146,7 +145,7 @@ main <- read_and_processed_species_data <- function(path, id_specie_start)
             ),
             gpsdatetime = ymd_hms(gpsdatetime),
             gpsdatetime = format(gpsdatetime, "%d/%m/%Y")) |> 
-        inner_join(data_biota, ., by="id_biota") |> 
+        left_join(data_biota, ., by="id_biota") |> 
         mutate( 
             ## Para el futuro Es Necesario Especies Trasladadas
             category = case_when(

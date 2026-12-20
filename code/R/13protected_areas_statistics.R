@@ -8,6 +8,7 @@ library(sf)
 
 species_db <- read_csv("data/species/processed/species_data_base.csv") |> 
   drop_na(isla_muni) |>
+  filter(id_biota != "NO CLASIFICADO") |>
   filter(!(str_detect(id, pattern = "^FU"))) 
 
 eennpp <- st_read("data/gran_canaria_shp/gc_pne.shp") 

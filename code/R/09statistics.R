@@ -26,6 +26,7 @@ biota <- read_tsv("data/biota/processed/biota_data_processed.tsv")
 # invertebrates <- read_tsv("data/species/processed/coord_invertebrates.tsv")
 # plantae <- read_tsv("data/species/processed/coord_plantae.tsv") 
 species <- read_csv("data/species/processed/species_data_base.csv") |>
+  filter(id_biota != "NO CLASIFICADO") |>
   filter(!(str_detect(id, pattern = "^FU")))
 
 enp_map <- read_sf("data/gran_canaria_shp/gc_pne.shp")
