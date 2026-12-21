@@ -37,6 +37,7 @@ function_download_images <- function(link_metazoa, link_plantae, link_fungi) {
 		  list_gpsdatetime <- c()
 		  list_gpsposition <- c()
 		  list_gpsaltitude <- c()
+		  list_usercomments <- c()
 
 	          ## Los links en formato de vector lo añadimos a un segundo bucle. 
 		  for (link in links){
@@ -63,6 +64,7 @@ function_download_images <- function(link_metazoa, link_plantae, link_fungi) {
 		          list_gpsdatetime <- c(list_gpsdatetime, exif_file$datetimeoriginal)
 		          list_gpsposition <- c(list_gpsposition, exif_file$gpsposition)
 		          list_gpsaltitude <- c(list_gpsaltitude, exif_file$gpsaltitude)
+				  list_usercomments <- c(list_usercomments, exif_file$usercomment)
 
 		        print(glue(glue(">>> Se Han descargado los archivos de {org}")))
 		      } else {
@@ -80,7 +82,8 @@ function_download_images <- function(link_metazoa, link_plantae, link_fungi) {
 		                            filename = list_filename,
 		                            gpsdatetime = list_gpsdatetime,
 		                            gpsposition = list_gpsposition,
-		                            gpsaltitude = list_gpsaltitude) 
+		                            gpsaltitude = list_gpsaltitude,
+									usercomment = list_usercomments) 
 
 		  ## Guardar el data frame combinado si es necesario. De esta manera tenemos un 
 	    ## Archivo TSV para cada organismo, sin imágenes de por medio, es mucho más
