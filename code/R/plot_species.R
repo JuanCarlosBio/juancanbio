@@ -11,7 +11,9 @@ url_photos_species <- "https://raw.githubusercontent.com/biologyphotos/flora_gc/
 
 ## Cargamos las especies
 species <- f_species("species_data_base.csv") |>
-  filter(category != "Especie Protegida") |>
+  filter(category != "Especie Protegida" &
+         id_biota != "NO CLASIFICADO") |>
+  drop_na(scientific_name, id_biota) |> ## Hay un problema y es que hay valores NA que no se de donde vienen, hay que  buscarlos
   mutate(species_photos = glue("{url_photos_species}{id_biota}.jpg"))
 
 ## Creamos un recuento de especies en los ENP y lo añadiremos a la etiqueta
@@ -40,8 +42,8 @@ enp_map <- enp_map |>
 ## * Especie Nativa = verde
 ## * Especie traslocada = naranja
 pal_species <- colorFactor(
-  palette = c("#ff0000", "#59ff00"),
-  domain = species$category
+  palette = c("#8b1367", "#870909", "#067d10"),
+  domain = species$domain
 )
 
 ## La capa de especies protegidas se colorearás según el siguente intervalo:
@@ -167,7 +169,8 @@ map <- leaflet() |>
                     "<strong>Identificador (ID):</strong> ", species$id,
                     glue("<br><a href={url_biota}{species$id_biota}><strong>Biota:</strong> {species$id_biota}</a>"), 
                     "<br>-----<br>",  
-                    "<strong>División:</strong> ", species$division,
+                    "<strong>Dominio:</strong> ", species$domain,
+                    "<br><strong>División:</strong> ", species$division,
                     "<br><strong>Clase:</strong> ", species$class,
                     "<br><strong>Orden:</strong> ", species$order,
                     "<br><strong>Familia:</strong> ", species$family,
@@ -191,7 +194,7 @@ map <- leaflet() |>
                   ) |> lapply(htmltools::HTML), 
                    labelOptions = labelOptions(textsize = 11),
                    fillOpacity = 1, 
-                   fillColor = ~pal_species(category), weight = .3, # fillColor = ~pal_species(class)  
+                   fillColor = ~pal_species(domain), weight = .3, # fillColor = ~pal_species(class)  
                    radius = 8,
                    group = "Especies") |>
   addLegend(data = protected_species, 
@@ -202,7 +205,7 @@ map <- leaflet() |>
             opacity=1, 
             group = "Leyenda especies protegidas") |>
   addLegend(data = species, "bottomright", pal = pal_species,
-            values = ~category, title = "<strong>Especies NO protegidas</strong>", 
+            values = ~domain, title = "<strong>Especies NO protegidas</strong>", 
             opacity=1, group = "Leyenda Especies") |> 
   addLayersControl(baseGroups = c("SIN CAPA", 
                                   "Espacios Naturales Protegidos", 

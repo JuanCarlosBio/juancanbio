@@ -88,6 +88,7 @@ main <- read_and_processed_species_data <- function(path, id_specie_start)
                 estadio_biologico == "bffl" ~ "Botón Floral y Flor",
                 estadio_biologico == "no" ~ "Sin flor ni fruto",
                 estadio_biologico == "cf" ~ "Cuerpo Fructífero",
+                estadio_biologico == "esp" ~ "Esporangio",
                 TRUE ~ "Indeterminado"
     	    ),
             rastro = case_when(
@@ -189,5 +190,10 @@ fungi <- main(
     id_specie_start="^FU"
     )
 
-rbind(metazoa, plantae, fungi) |>
+bryophyta <- main(
+    path="data/species/raw/raw_dropbox_links_bryophyta_content.tsv", 
+    id_specie_start="^BR"
+    )
+
+rbind(metazoa, plantae, fungi, bryophyta) |>
     readr::write_tsv("data/species/processed/coord_species.tsv")

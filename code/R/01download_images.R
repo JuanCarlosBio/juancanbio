@@ -9,12 +9,12 @@ suppressMessages(suppressWarnings({
 ## Función para descargar las imágenes de los metadatos de los archivos CSV que 
 ## contienen los links de Dropbox.
 
-function_download_images <- function(link_metazoa, link_plantae, link_fungi) {
+function_download_images <- function(link_metazoa, link_plantae, link_fungi, link_bryophyta) {
 
 	## Primeto se descargarán las imágenes de plantas y posteriormente de los metazoos. 
 	## el iterador org = organism (organismo) 
 	#"dropbox_links_plantae", "dropbox_links_metazoa" 
-	for (org in c(link_metazoa, link_plantae, link_fungi)) {
+	for (org in c(link_metazoa, link_plantae, link_fungi, link_bryophyta)) {
 
 		## Se descargarán las imágenes a partir de los links de los archivos de  metadata/
 		suppressMessages(suppressWarnings({
@@ -54,8 +54,9 @@ function_download_images <- function(link_metazoa, link_plantae, link_fungi) {
 		      archivos <- list.files(glue("images/{org}"), full.names = TRUE)
 
 		      if (length(archivos) > 0) {
-		          exif_file <- read_exif(archivos) |> 
-		              rename_all(tolower) 
+		          exif_file <- read_exif(archivos) %>% 
+		              rename_all(tolower) %>%
+					  mutate(usercomment = if ("usercomment" %in% colnames(.)) usercomment else NA_character_) 
 
 	                  ## Creamos vectores con la información de interés y se concatenan dependiendo de 
 	                  ## cuantas carpetas tengamod en los metadatos/links_*
@@ -93,4 +94,4 @@ function_download_images <- function(link_metazoa, link_plantae, link_fungi) {
 
 }
 
-function_download_images("dropbox_links_plantae", "dropbox_links_metazoa", "dropbox_links_fungi")
+function_download_images("dropbox_links_plantae", "dropbox_links_metazoa", "dropbox_links_fungi", "dropbox_links_bryophyta")

@@ -3,6 +3,7 @@ rule targets:
         "data/species/raw/raw_dropbox_links_metazoa_content.tsv",
         "data/species/raw/raw_dropbox_links_plantae_content.tsv",
         "data/species/raw/raw_dropbox_links_fungi_content.tsv",
+        "data/species/raw/raw_dropbox_links_bryophyta_content.tsv",
         "data/islands_shp/municipios.shp",
         "data/islands_shp/eennpp.shp",
         "data/islands_shp/ZEC.shp",
@@ -44,11 +45,13 @@ rule download_images:
         r_script = "code/R/01download_images.R",
         metadata_metazoa = "metadata/dropbox_links_metazoa.csv",
         metadata_plantae = "metadata/dropbox_links_plantae.csv",
-        metadata_fungi = "metadata/dropbox_links_plantae.csv"
+        metadata_fungi = "metadata/dropbox_links_fungi.csv",
+        metadata_bryophyta = "metadata/dropbox_links_bryophyta.csv"
     output:
         "data/species/raw/raw_dropbox_links_metazoa_content.tsv",
         "data/species/raw/raw_dropbox_links_plantae_content.tsv",
-        "data/species/raw/raw_dropbox_links_fungi_content.tsv"
+        "data/species/raw/raw_dropbox_links_fungi_content.tsv",
+        "data/species/raw/raw_dropbox_links_bryophyta_content.tsv"
     conda:
         "code/enviroments/env.yml"
     shell:

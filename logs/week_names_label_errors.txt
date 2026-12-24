@@ -2,7 +2,7 @@
 [1] ">>> THIS ARE THE ERRORS THAT YOU HAVE HAD IN PLANTAE THIS WEEK"
 [1] "=============================================================="
       id filename_ok filename_pieces
-1 PA1883       FALSE               8
+1 PA1950       FALSE               6
 [1] "=============================================================="
 [1] ">>> THIS ARE THE ERRORS THAT YOU HAVE HAD IN METAZOA THIS WEEK"
 [1] "=============================================================="
