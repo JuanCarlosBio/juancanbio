@@ -1,0 +1,20 @@
+name: "BiodiversidadGJC"
+
+navbar:
+  title: "JuanCanBIO"
+  type: inverse
+  right:
+    - text: "INICIO"
+      href: web/index.html
+    - text: "VISOR"
+      href: web/visor.html
+    - text: "INVENTARIO"
+      href: web/inventario.html
+    - text: "ESTADÍSTICAS"
+      href: web/data.html
+    - text: "CONTACTO"
+      href: web/contact.html
+
+output:
+  html_document:
+    theme: cerulean

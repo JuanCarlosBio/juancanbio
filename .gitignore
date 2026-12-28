@@ -15,7 +15,9 @@ metadata/*
 !metadata/README.txt
 
 # results
-results/
+results/*
+!results/README.txt
+!results/reports/*
 
 # reset program
 reset.bash
