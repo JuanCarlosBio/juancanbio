@@ -109,9 +109,6 @@ body {
 
 ```
 
-
-
-
 # <img src="figures/logo/logo_color.png" alt="BiodiversidadGJC" style="height: 250px; width: auto; vertical-align: middle;">
 
 <center>

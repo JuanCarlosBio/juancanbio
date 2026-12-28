@@ -194,7 +194,7 @@ plot_observations <- observations %>%
   scale_fill_manual(values = c("gray33", "red")) +
   labs(
     title = "Porcentaje de observaciones en los ENP",
-    x = "En Espacio Natural Protegido¿?",
+    x = "¿En Espacio Natural Protegido?",
     y = "Porcentaje"
   ) +
   theme_minimal() +

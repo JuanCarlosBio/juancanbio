@@ -126,16 +126,22 @@ body {
 
 ```{r, echo = FALSE, message = FALSE, warning=FALSE}
 source("code/R/09statistics.R")
+
+func_clasificadas <- function(domain, clasificado) {
+    cuerpo = subset(tabla_species, domain == domain & clasificados == clasificado)$n 
+    return(cuerpo)
+  }
 ```
 
 Se muestran el número de observaciones a las que he podido identificar a nivel de especie (con distintios niveles de seguridad). No se muestran el número de especies, si no el de observaciones (donde se puede repetir la misma especie varias veces).
 
 <center>
 
-  |         **Organismos**       | **Nº CLASIFICADAS** | 
-  | :--------------------------: | :-----------------: | 
-  | *Animales*                   | `r tabla_n_ai$n[1]` | 
-  | *Plantas*                    | `r tabla_n_fv[1]`   | 
+  |         **Organismos**       |               **Nº CLASIFICADAS**               |               **Nº NO CLASIFICADAS**               | 
+  | :--------------------------: | :---------------------------------------------: | :---------------------------------------------:    | 
+  | *Animales*                   | `r func_clasificadas("Metazoa", "clasificada")` | `r func_clasificadas("Metazoa", "no clasificada")` | 
+  | *Plantas*                    | `r func_clasificadas("Plantae", "clasificada")` | `r func_clasificadas("Plantae", "no clasificada")` | 
+  | *Fungi*                      | `r func_clasificadas("Fungi", "clasificada")`   | `r func_clasificadas("Fungi", "no clasificada")`   |
 
 </center>
 
@@ -225,54 +231,15 @@ Ahora bien, viendo este gráfico, me motiva en seguir identificando especies de 
 
 ## Especies categorizadas según su *origen* y *protección*:
 
-A continuación, se muestran el número de especies según su clasificación (nativas, especies protegidas y especies invasoras).
+A continuación, se muestran el número de especies según su clasificación (<span style='color: green'>ESPECIES NATIVAS</span>, <span style='color: blue'>ESPECIES PROTEGIDAS</span> y <span style='color: red'>ESPECIES INVASORAS</span>).
 
 La clasificación de las especies además de la información del buscador BIOTA, se basan en otras bases de datos, en concreto CENTINELA y EXOS también de BIOCAN.
-
-### *Gráfico para las especies de animales:*
 
 <center>
 
 <div style="figures/n_category_invertebrates.png">
   <img 
-    src="figures/n_category_invertebrates.png"
-    alt="Distribución de especies en los ENP de Gran Canaria"
-    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
-    onclick="openImage(this.src)"
-  >
-</div>
-
-<div id="imageModal" 
-     onclick="this.style.display='none'"
-     style="display:none;
-            position:fixed;
-            z-index:9999;
-            padding:30px;
-            left:0;
-            top:0;
-            width:100%;
-            height:100%;
-            background:rgba(255,243,216,0.85);
-            cursor:zoom-out;
-            align-items:center;
-            justify-content:center;">
-
-  <img id="modalImage"
-       style="max-width:95%;
-              max-height:95%;
-              object-fit:contain;
-              border-radius:5px;">
-</div>
-
-</center>
-
-### *Gráfico para las especies de plantas:*
-
-<center>
-
-<div style="figures/n_category_plantae.png">
-  <img 
-    src="figures/n_category_plantae.png"
+    src="figures/plot_category_joined.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"

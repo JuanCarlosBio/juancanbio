@@ -159,7 +159,7 @@ Ayuda para el manejo del mapa &#10132; [documentación](`r rmarkdown::metadata$d
 <br>
 
 ```{r, echo = FALSE, message = FALSE, warning=FALSE, out.width = '100%'}
-source("code/R/plot_species.R")
+source("code/R/14plot_species.R")
 
 bscols(
   widths = c(6, 3, 3),
