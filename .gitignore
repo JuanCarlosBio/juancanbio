@@ -5,6 +5,7 @@ code/filtrar*
 code/*.jl
 code/*ipynb
 code/nombrar/
+code/R/01_2exif_images.R
 # Data files
 data/*
 !data/README.txt
