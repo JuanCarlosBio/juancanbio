@@ -1,7 +1,7 @@
 name: "BiodiversidadGJC"
 
 navbar:
-  title: "JuanCanBIO"
+  title: '<span style="display: inline-flex; align-items: center; white-space: nowrap;"><img src="assets/logo/favicon.png" style="height: 50px; width: auto; display: inline-block; margin-right: 8px;">JuanCanBIO</span>'
   type: inverse
   right:
     - text: "INICIO"

@@ -15,7 +15,7 @@ github_repo: https://github.com/JuanCarlosBio/juancanbio
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="web/assets/logo/favicon.png">
+<link rel="icon" href="./assets/logo/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,7 +230,7 @@ Especies de <u>invertebrados</u> y <u>vertebrados</u> terrestres.
 <br>
 En total <strong><u>`r metazoa`</u></strong> especies de animales identificadas.
 <div style="text-align: center;">
-<button class="button" onclick="window.location.href='./visor'">Miralos en el VISOR!</button>
+<button class="button" onclick="window.location.href='./visor'">Míralos en el VISOR!</button>
 </div>
 </td>
 <br>
@@ -240,7 +240,7 @@ Principalmente <u>fanerógamas</u> y de <u>criptógamas</u> helechos, pero me gu
 <br>
 En total <strong><u>`r plantae`</u></strong> especies de plantas identificadas.
 <div style="text-align: center;">
-<button class="button" onclick="window.location.href='./visor'">Miralos en el VISOR!</button>
+<button class="button" onclick="window.location.href='./visor'">Míralos en el VISOR!</button>
 </div>
 </td>
 </tr>
@@ -256,7 +256,7 @@ En total <strong><u>`r plantae`</u></strong> especies de plantas identificadas.
 <br>
 Empezando con algunos hongos (<strong><u>`r fungi`</u></strong>)... 
 <div style="text-align: center;">
-<button class="button" onclick="window.location.href='./visor'">Miralos en el VISOR!</button>
+<button class="button" onclick="window.location.href='./visor'">Míralos en el VISOR!</button>
 </div>
 </td>
 
@@ -283,8 +283,45 @@ Basado en mi canal de YouTube:
 </tr>
 </table>
 
-<p>
-</p>
+<br>
+
+## <strong>INVENTARIO de especies y ESTADÍSTICAS</strong> 🗺️
+
+También puedes consultar el inventario de cada una de las especies en formato de tabla y en qué ista específicamente las he encontrato. 
+
+Además, realizo algunas estadísticas de biodiversidad y distribución de especies en Canarias, que puedes consultar en la sección de estadísticas.
+
+<table style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 10px 20px; color: black;">
+<tr>
+<td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(240, 245, 255, 0.80)), url('./assets/background/coronaforestal.jpg') center/cover no-repeat; background-color: #FFF1F0;">
+<center><strong><u>INVENTARIO</u></strong> 🆔</center><br>
+Inventario de las especies que he encontrado, en el podrás consultar:<br>
+&bull; Nombre científico y común de la especie.<br>
+&bull; Enlace de la ficha de BIOTA para consultar para comparar la distribución.<br>
+&bull; Familia de la especie.<br>
+&bull; Familia de la especie.<br>
+&bull; Si es endémica o no, así como su origen (<span style="color: green;"><u>nativa</u></span>/<span style="color: red;"><u>introducida</u></span>).<br>
+&bull; La ISLA en la que la encontré<br>
+
+<div style="text-align: center;">
+<button class="button" onclick="window.location.href='./inventario'">Comprueba el INVENTARIO!</button>
+</div>
+</td>
+<br>
+<td style="width: 50%; vertical-align: top; padding: 15px; border: 1px solid transparent; border-radius: 15px; background: linear-gradient(rgba(255, 241, 240, 0.80),rgba(255, 241, 240, 0.80)), url('../results/figures/n_plantae_metazoa.png') center/cover no-repeat; background-color: #F0F7EE;">
+<center><strong><u>ESTADÍSTICAS</u></span></strong> 📊</center><br>
+Estudio estadístico de la biodiversidad y distribución de especies en Canarias, en el podrás consultar:<br>
+&bull; Número de observaciones y especies.<br>
+&bull; Procedencia de las especies.<br>
+&bull; Número de especies por isla.<br>
+&bull; Presencia de especies en <strong>espacios protegidos</strong>.<br>
+<div style="text-align: center;">
+<button class="button" onclick="window.location.href='./visor'">Estudia las ESTADÍSTICAS!</button>
+</div>
+</td>
+</table>
+
+<br>
 
 <hr style="border: 0.5px solid lightgray;">
 

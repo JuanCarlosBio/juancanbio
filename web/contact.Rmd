@@ -15,7 +15,7 @@ github_repo: https://github.com/JuanCarlosBio/juancanbio
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="figures/logo/favicon.png">
+<link rel="icon" href="./assets/logo/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -274,7 +274,7 @@ Fundación y Gestión y Planeamiento Territorial y Medioambiental
 </div>
 
 <div class="about-image">
-<img src="https://media.licdn.com/dms/image/v2/D4E03AQFYKJEXvGAO5A/profile-displayphoto-crop_800_800/B4EaJGNDRvJ8AM-/0/1796474157158?e=1798070400&v=beta&t=7e76M07LMIKGWdSZ1vbQaQBWPkqQBra9H0WV9Vi90a8"
+<img src="https://media.licdn.com/dms/image/v2/D4E35AQFjLh4WhfGfvQ/profile-framedphoto-shrink_800_800/B4EaKEhUghHEAY-/0/1797519657494?e=1799168400&v=beta&t=YS1sQuYhn_k3BibOvNhEEhWM088Y_e3aFF6_i7glJyY"
      alt="Juan Carlos García Estupiñán">
 <p>
 <a href="https://www.linkedin.com/in/jcgarciaestupi%C3%B1an/"
@@ -288,7 +288,7 @@ Fundación y Gestión y Planeamiento Territorial y Medioambiental
 
 <center>
 
-# **<img src="figures/logo/logo_color.png" style="height: 90px; vertical-align: middle;"> CONTACTA***
+# **<img src="./assets/logo/logo_color.png" style="height: 90px; vertical-align: middle;"> CONTACTA***
 
 </center>
 

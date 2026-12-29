@@ -15,7 +15,7 @@ rule download_images:
         "../../enviroments/env.yml"
     shell:
         """
-        mkdir -p data/raw/ data/raw/images/ data/interim/exif/
+        mkdir -p data/ data/raw/ data/raw/images/ data/interim/exif/
         Rscript {input.r_script}
         """
 
