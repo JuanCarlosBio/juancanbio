@@ -11,7 +11,7 @@ rule process_canary_islands_shp:
         "data/processed/geospatial/zec.shp",
         "data/processed/geospatial/grid_empty.shp"
     conda:
-        "../../enviroments/env.yml"
+        "enviroments/env.yml"
     shell:
         """
         mkdir -p data/processed data/processed/geospatial

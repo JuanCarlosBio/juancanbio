@@ -34,7 +34,7 @@ rule webpage_html:
     log:
         pne_sp_count = "results/reports/protected_natural_spaces_species_count.txt"
     conda:
-        "../../enviroments/env.yml"
+        "enviroments/env.yml"
     shell:
         """
         R -e "rmarkdown::render('{input.rmd_index}')"

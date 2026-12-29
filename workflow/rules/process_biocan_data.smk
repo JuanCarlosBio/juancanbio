@@ -8,7 +8,7 @@ rule process_biocan_data:
         "data/processed/biocan/centinela_data_processed.tsv",
         "data/processed/biocan/exos_data_processed.tsv"
     conda:
-        "../../enviroments/env.yml"
+        "enviroments/env.yml"
     shell:
         """
         Rscript {input.r_script}

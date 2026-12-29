@@ -1,0 +1,12 @@
+.git/
+.github/
+.vscode/
+.devcontainer/
+*.code-workspace
+
+Rplots.pdf
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/

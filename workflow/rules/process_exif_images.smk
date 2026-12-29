@@ -17,7 +17,7 @@ rule process_exif_images:
         check_labels = "results/reports/week_names_label_errors.txt",
         check_centinela = "results/reports/check_centinela.txt"
     conda:
-        "../../enviroments/env.yml"
+        "enviroments/env.yml"
     shell:
         """
         mkdir -p processed/observations/ results/ results/reports/

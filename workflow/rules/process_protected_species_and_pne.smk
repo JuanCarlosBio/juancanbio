@@ -11,7 +11,7 @@ rule process_protected_species_and_pne:
         "data/processed/geospatial/temp_protected_species.csv",
         "data/processed/geospatial/protected_species_layer_no_coordinates.shp"
     conda:
-        "../../enviroments/env.yml"
+        "enviroments/env.yml"
     shell:
         """
         python {input.py_script}
