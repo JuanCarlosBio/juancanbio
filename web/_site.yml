@@ -5,15 +5,15 @@ navbar:
   type: inverse
   right:
     - text: "INICIO"
-      href: web/index.html
+      href: index.html
     - text: "VISOR"
-      href: web/visor.html
+      href: visor.html
     - text: "INVENTARIO"
-      href: web/inventario.html
+      href: inventario.html
     - text: "ESTADÍSTICAS"
-      href: web/data.html
+      href: data.html
     - text: "CONTACTO"
-      href: web/contact.html
+      href: contact.html
 
 output:
   html_document:

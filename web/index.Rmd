@@ -230,7 +230,7 @@ Especies de <u>invertebrados</u> y <u>vertebrados</u> terrestres.
 <br>
 En total <strong><u>`r metazoa`</u></strong> especies de animales identificadas.
 <div style="text-align: center;">
-<button class="button" onclick="window.location.href='./web/visor'">Miralos en el VISOR!</button>
+<button class="button" onclick="window.location.href='./visor'">Miralos en el VISOR!</button>
 </div>
 </td>
 <br>
@@ -240,7 +240,7 @@ Principalmente <u>fanerógamas</u> y de <u>criptógamas</u> helechos, pero me gu
 <br>
 En total <strong><u>`r plantae`</u></strong> especies de plantas identificadas.
 <div style="text-align: center;">
-<button class="button" onclick="window.location.href='./web/visor'">Miralos en el VISOR!</button>
+<button class="button" onclick="window.location.href='./visor'">Miralos en el VISOR!</button>
 </div>
 </td>
 </tr>
@@ -256,7 +256,7 @@ En total <strong><u>`r plantae`</u></strong> especies de plantas identificadas.
 <br>
 Empezando con algunos hongos (<strong><u>`r fungi`</u></strong>)... 
 <div style="text-align: center;">
-<button class="button" onclick="window.location.href='./web/visor'">Miralos en el VISOR!</button>
+<button class="button" onclick="window.location.href='./visor'">Miralos en el VISOR!</button>
 </div>
 </td>
 

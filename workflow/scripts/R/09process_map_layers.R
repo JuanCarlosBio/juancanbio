@@ -23,7 +23,7 @@ url_pne_info <- "https://descargas.grancanaria.com/jardincanario/ESPACIOS%20NATU
 
 ## Función para crear un TSV con los datos de mis imágenes + los datos de BIOTA
 f_species <- function(data){
-    df_speices <- read_csv(glue("data/processed/db/{data}")) |>
+    df_speices <- read_csv(glue("../data/processed/db/{data}")) |>
         mutate(family = str_to_title(family),
             order = str_to_title(order),
             class = str_to_title(class), 
@@ -34,14 +34,14 @@ f_species <- function(data){
 }
 
 ## Trípticos informativos de Los ENPs que se implementarán en la capa de los ENPs
-pne_info <- system("python3 code/python/04protected_natural_spaces_info.py | grep ^C-", intern = T)
+pne_info <- system("python3 ../workflow/scripts/python/04protected_natural_spaces_info.py | grep ^C-", intern = T)
 df_pne_info <- data.frame(info = pne_info)
 ## Capa de los ENPs de la Isla de Gran Canaria a partir de los datos de IDECanarias
 df_pne_processed <- df_pne_info |> 
   mutate(codigo = str_remove(info, "%.*"),
          codigo = str_replace(codigo, "^C-(\\d)$", "C-0\\1"))
 
-enp_map <- read_sf("data/processed/geospatial/eennpp.shp") %>% 
+enp_map <- read_sf("../data/processed/geospatial/eennpp.shp") %>% 
   st_set_crs(32628) %>%
   st_transform(map, crs = 4326) %>% 
   mutate(categoria = factor(categoria,
@@ -56,7 +56,7 @@ enp_map <- read_sf("data/processed/geospatial/eennpp.shp") %>%
   left_join(., df_pne_processed, by="codigo")  
 
 ## Crear una capa de especies Protegidas
-protected_species <- read_sf("data/processed/geospatial/protected_species_layer.shp") |>
+protected_species <- read_sf("../data/processed/geospatial/protected_species_layer.shp") |>
   group_by(scientific, id_biota, geometry) |> 
   summarise(n = n()) |>  
   ungroup() |>
@@ -65,7 +65,7 @@ protected_species <- read_sf("data/processed/geospatial/protected_species_layer.
             n = n())
 
 ## Crear una capa las zonas ZEC de Gran Canaria (IDECanarias)
-zec_map <- read_sf("data/processed/geospatial/zec.shp") %>%
+zec_map <- read_sf("../data/processed/geospatial/zec.shp") %>%
   rename_all(tolower) %>%
   st_set_crs(32628) %>%
   st_transform(map, crs = 4326)

@@ -12,14 +12,14 @@ output:
 email_adress: jcge97@gmail.com
 github: https://github.com/JuanCarlosBio/ 
 github_repo: https://github.com/JuanCarlosBio/juancanbio
-documentation: https://github.com/JuanCarlosBio/juancanbio/blob/main/documents/info.md 
+documentation: https://github.com/JuanCarlosBio/juancanbio/blob/main/docs/app_help.md 
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="web/assets/logo/favicon.png">
+<link rel="icon" href="./assets/logo/favicon.png">
 
 <!--
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,7 +127,7 @@ body {
 background:
   linear-gradient(rgba(255, 255, 255, 0.75),
                   rgba(255, 255, 255, 0.75)),
-  url('figures/background/teide.jpg') center/cover no-repeat;
+  url('./assets/background/teide.jpg') center/cover no-repeat;
 background-color: #ffffff;
 padding: 15px;
 border-radius: 15px;
@@ -159,16 +159,16 @@ Ayuda para el manejo del mapa &#10132; [documentación](`r rmarkdown::metadata$d
 <br>
 
 ```{r, echo = FALSE, message = FALSE, warning=FALSE, out.width = '100%'}
-source("code/R/10plot_species.R")
+source("../workflow/scripts/R/10plot_species.R")
 
 bscols(
-  widths = c(6, 3, 3),
+  widths = c(3, 6, 3),
   "",
   filter_select(
-    id = "species",
+    id = "scientific_name",
     label = htmltools::HTML("BUSCA LAS ESPECIES QUE TE INTERESEN"),
     sharedData = sd,
-    group = ~specie,
+    group = ~scientific_name,
     ""
   ))
 
@@ -243,7 +243,7 @@ box-sizing: border-box;
 
 </div>
 
-<img src="figures/logo/logo_blanco.png" class="footer-logo">
+<img src="./assets/logo/logo_blanco.png" class="footer-logo">
 
   </div>
 </div>

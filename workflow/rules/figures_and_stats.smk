@@ -15,7 +15,7 @@ rule figures_and_stats:
         "results/figures/plot_observations.png",
         "results/figures/plot_gc_species_pne.png",
         "results/figures/gc_grid_plot.png",
-        "results/figures/domain_biota_biodiversidadgjc.png"
+        "results/figures/domain_biota_jcb.png"
     conda:
         "../../enviroments/env.yml"
     shell:

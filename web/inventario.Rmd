@@ -19,7 +19,7 @@ documentation: https://github.com/JuanCarlosBio/juancanbio/blob/main/documents/i
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="figures/logo/favicon.png">
+<link rel="icon" href="./assets/logo/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,7 +121,7 @@ body {
 background:
   linear-gradient(rgba(255, 255, 255, 0.75),
                   rgba(255, 255, 255, 0.75)),
-  url('figures/background/coronaforestal.jpg') center/cover no-repeat;
+  url('./assets/background/coronaforestal.jpg') center/cover no-repeat;
 background-color: #fff3d8;
 padding: 15px;
 border-radius: 15px;
@@ -138,7 +138,7 @@ box-sizing: border-box;
 * También puedes usar los <u>buscadores encima de cada columna</u> para una búsqueda más específica.
 
 ```{r, echo = FALSE, message = FALSE, warning=FALSE}
-source("code/R/10tables.R")
+source("../workflow/scripts/R/11tables.R")
 gt_species
 ```
 
@@ -210,7 +210,7 @@ box-sizing: border-box;
 
 </div>
 
-<img src="figures/logo/logo_blanco.png" class="footer-logo">
+<img src="./assets/logo/logo_blanco.png" class="footer-logo">
 
   </div>
 </div>

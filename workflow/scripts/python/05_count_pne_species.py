@@ -4,10 +4,10 @@ import geopandas as gpd
 import pandas as pd
 from shapely.geometry import Point
 
-df_plantae = pd.read_csv("data/processed/observations/coord_species.tsv", delimiter="\t")
+df_plantae = pd.read_csv("../data/processed/observations/coord_species.tsv", delimiter="\t")
 df_plantae = df_plantae[df_plantae["category"] != "Especie protegida"]
 
-gc_pne = gpd.read_file("data/processed/geospatial/eennpp.shp").to_crs(4326)
+gc_pne = gpd.read_file("../data/processed/geospatial/eennpp.shp").to_crs(4326)
 
 geometry_plantae = [
     Point(xy) for xy in zip(df_plantae['longitude'], 
@@ -29,4 +29,4 @@ plantae_data = (
         .reset_index(name = "n")
     )
 
-plantae_data.to_csv("data/species/pne_species_count.csv", index=False)
+plantae_data.to_csv("../data/interim/pne_species_count.csv", index=False)

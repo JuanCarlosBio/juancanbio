@@ -10,7 +10,7 @@ suppressMessages(suppressWarnings({
 # Reading the data of the Speciecies of Invertebrates and Plantae
 #----------------------------------------------------------------------#
 
-species <- read_csv("data/species/processed/species_data_base.csv")
+species <- read_csv("../data/processed/db/species_data_base.csv")
 
 # Url for finding the species in biota https://www.biodiversidadcanarias.es/biota/
 

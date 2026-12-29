@@ -33,7 +33,7 @@ rule targets:
         "results/figures/plot_observations.png",
         "results/figures/plot_gc_species_pne.png",
         "results/figures/gc_grid_plot.png",
-        "results/figures/domain_biota_biodiversidadgjc.png"#,
+        "results/figures/domain_biota_jcb.png",
         "web/index.html",
         "web/visor.html",
         "web/inventario.html",
@@ -49,5 +49,5 @@ include: "workflow/rules/process_exif_images.smk"
 include: "workflow/rules/process_protected_species_and_pne.smk"
 include: "workflow/rules/species_tabular_data_base.smk"
 include: "workflow/rules/figures_and_stats.smk"
-#include: "workflow/rules/webpage_html.smk"
+include: "workflow/rules/webpage_html.smk"
 

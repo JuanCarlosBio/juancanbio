@@ -20,7 +20,7 @@ documentation: https://github.com/JuanCarlosBio/juancanbio/blob/main/documents/i
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<link rel="icon" href="figures/logo/favicon.png">
+<link rel="icon" href="./assets/logo/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,26 +122,64 @@ body {
 
 ```
 
-# <strong>Número de puntos de especies clasificadas a partir de las fotografías en el mapa</strong> 
+# <strong>Número de observaciones de organismos fotografiados</strong> 
 
 ```{r, echo = FALSE, message = FALSE, warning=FALSE}
-source("code/R/09statistics.R")
 
-func_clasificadas <- function(domain, clasificado) {
-    cuerpo = subset(tabla_species, domain == domain & clasificados == clasificado)$n 
+library(dplyr)
+library(stringr)
+library(readr)
+library(tidyr)
+library(glue)
+
+species <- read_csv("../data/processed/db/species_data_base.csv") 
+
+tabla_species <- species |>
+  select(id, domain, id_biota) |>
+  mutate(
+    domain = case_when(
+      str_detect(id, "^PA") | str_detect(id, "^BR") & is.na(domain) ~ "Plantae",
+      str_detect(id, "^ME") & is.na(domain) ~ "Metazoa",
+      str_detect(id, "^FU") & is.na(domain) ~ "Fungi",
+      !(is.na(domain)) ~ domain
+    ),
+    clasificados = case_when(
+      str_detect(id_biota, pattern = "NO CLASIFICADO") ~ "no clasificada",
+      TRUE ~ "clasificada"
+    )
+  ) |> 
+  group_by(domain, clasificados) |>
+  count() |>
+  ungroup()
+
+func_clasificadas <- function(dom, clasificado) {
+    cuerpo = subset(tabla_species, domain == dom & clasificados == clasificado)$n
     return(cuerpo)
   }
+
+clasificados_animales <- func_clasificadas("Metazoa", "clasificada")
+clasificados_plantas <- func_clasificadas("Plantae", "clasificada")
+clasificados_fungi <- func_clasificadas("Fungi", "clasificada")
+
+no_clasificados_animales <- func_clasificadas("Metazoa", "no clasificada")
+no_clasificados_plantas <- func_clasificadas("Plantae", "no clasificada")
+no_clasificados_fungi <- func_clasificadas("Fungi", "no clasificada")
+
+total_clasificados <- clasificados_animales + clasificados_plantas + clasificados_fungi
+total_no_clasificados <- no_clasificados_animales + no_clasificados_plantas + no_clasificados_fungi
+
 ```
 
-Se muestran el número de observaciones a las que he podido identificar a nivel de especie (con distintios niveles de seguridad). No se muestran el número de especies, si no el de observaciones (donde se puede repetir la misma especie varias veces).
+Se muestran el número de observaciones a las que he podido identificar a nivel de especie (con distintios niveles de seguridad), así como el número de observaciones no clasificadas. No se muestran el número de especies, si no el de observaciones (donde se puede repetir la misma especie varias veces).
 
 <center>
 
-  |         **Organismos**       |               **Nº CLASIFICADAS**               |               **Nº NO CLASIFICADAS**               | 
-  | :--------------------------: | :---------------------------------------------: | :---------------------------------------------:    | 
-  | *Animales*                   | `r func_clasificadas("Metazoa", "clasificada")` | `r func_clasificadas("Metazoa", "no clasificada")` | 
-  | *Plantas*                    | `r func_clasificadas("Plantae", "clasificada")` | `r func_clasificadas("Plantae", "no clasificada")` | 
-  | *Fungi*                      | `r func_clasificadas("Fungi", "clasificada")`   | `r func_clasificadas("Fungi", "no clasificada")`   |
+  |         **Organismos**       |      **Nº CLASIFICADAS**    |    **Nº NO CLASIFICADAS**     | 
+  | :--------------------------: |  :-----------------------:  | :--------------------------:  | 
+  | *Animales*                   |  `r clasificados_animales`  | `r no_clasificados_animales`  | 
+  | *Plantas*                    |  `r clasificados_plantas`   | `r no_clasificados_plantas`   | 
+  | *Fungi*                      |  `r clasificados_fungi`     | `r no_clasificados_fungi`     |
+  | **Total**                    | **`r total_clasificados`**  | **`r total_no_clasificados`** |
 
 </center>
 
@@ -155,9 +193,9 @@ En el siguiente gráfico se muestran en concreto, el número de especies que rep
 
 <center>
 
-<div style="figures/n_plantae_metazoa.png">
+<div style="../results/figures/n_plantae_metazoa.png">
   <img 
-    src="figures/n_plantae_metazoa.png"
+    src="../results/figures/n_plantae_metazoa.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -196,9 +234,9 @@ No obstante, considero que el valor de estas observaciones no reside únicamente
 
 Ahora bien, viendo este gráfico, me motiva en seguir identificando especies de la comunidad, guardando una base de datos de fotografías de especies. 
 
-<div style="figures/domain_biota_biodiversidadgjc.png">
+<div style="../results/figures/domain_biota_biodiversidadgjc.png">
   <img 
-    src="figures/domain_biota_biodiversidadgjc.png"
+    src="../results/figures/domain_biota_biodiversidadgjc.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -237,9 +275,9 @@ La clasificación de las especies además de la información del buscador BIOTA,
 
 <center>
 
-<div style="figures/n_category_invertebrates.png">
+<div style="../results/figures/n_category_invertebrates.png">
   <img 
-    src="figures/plot_category_joined.png"
+    src="../results/figures/plot_category_joined.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -280,9 +318,9 @@ Originalmente, la base de datos iba a ser únicamente para la isla de Gran Canar
 
 En el siguiente gráfico se muestran las especies que he identificado por isla, si se ve una sobrerepresentación de la isla de Gran Canaria, es porque soy de este lugar. 
 
-<div style="figures/plot_species_per_islands.png">
+<div style="../results/figures/plot_species_per_islands.png">
   <img 
-    src="figures/plot_species_per_islands.png"
+    src="../results/figures/plot_species_per_islands.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -315,9 +353,9 @@ En el siguiente gráfico se muestran las especies que he identificado por isla, 
 
 Mismo gráfico que el anterior, pero se separan las especies según su dominio.
 
-<div style="figures/plot_species_per_islands_type.png">
+<div style="../results/figures/plot_species_per_islands_type.png">
   <img 
-    src="figures/plot_species_per_islands_type.png"
+    src="../results/figures/plot_species_per_islands_type.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -352,9 +390,9 @@ En esta base de datos se guarda información de especies que aparecen en la ***R
 
 ## Porcentaje de Especies que he observado en ENP y fuera de ellos:
 
-<div style="figures/plot_observations.png">
+<div style="../results/figures/plot_observations.png">
   <img 
-    src="figures/plot_observations.png"
+    src="../results/figures/plot_observations.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -385,9 +423,9 @@ En esta base de datos se guarda información de especies que aparecen en la ***R
 
 ### *Estudio detallado de las especies en los ENP de **Gran Canaria***
 
-<div style="figures/plot_gc_species_pne.png">
+<div style="../results/figures/plot_gc_species_pne.png">
   <img 
-    src="figures/plot_gc_species_pne.png"
+    src="../results/figures/plot_gc_species_pne.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -422,7 +460,7 @@ Esta información se encuentra en el siguiente gráfico, en el que recomiendo pu
 
 <div style="text-align: center;">
   <img 
-    src="figures/gc_grid_plot.png"
+    src="../results/figures/gc_grid_plot.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -471,7 +509,7 @@ Se trata de la mi Isla de procedencia, por lo que es en la cuál tengo más obse
 
 <div style="text-align: center;">
   <img 
-    src="figures/gc_grid_plot_zec.png"
+    src="../results/figures/gc_grid_plot_zec.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
@@ -572,7 +610,7 @@ box-sizing: border-box;
 
 </div>
 
-<img src="figures/logo/logo_blanco.png" class="footer-logo">
+<img src="./assets/logo/logo_blanco.png" class="footer-logo">
 
   </div>
 </div>

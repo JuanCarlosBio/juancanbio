@@ -50,22 +50,22 @@ enp_map_processed <- enp_map |>
 
 ## Buscar: tabla_n_ai y tabla_n_fv sustituir!!! -> problemas ahora mismo bro
 
-tabla_species <- species |>
-  select(id, domain, id_biota) |>
-  mutate(
-    domain = case_when(
-      str_detect(id, "^PA") | str_detect(id, "^BR") & is.na(domain) ~ "Plantae",
-      str_detect(id, "^ME") & is.na(domain) ~ "Metazoa",
-      str_detect(id, "^FU") & is.na(domain) ~ "Fungi",
-      !(is.na(domain)) ~ domain
-    ),
-    clasificados = case_when(
-      str_detect(id_biota, pattern = "NO CLASIFICADO") ~ "no clasificada",
-      TRUE ~ "clasificada"
-    )
-  ) |> 
-  group_by(domain, clasificados) |>
-  count()
+# tabla_species <- species |>
+#   select(id, domain, id_biota) |>
+#   mutate(
+#     domain = case_when(
+#       str_detect(id, "^PA") | str_detect(id, "^BR") & is.na(domain) ~ "Plantae",
+#       str_detect(id, "^ME") & is.na(domain) ~ "Metazoa",
+#       str_detect(id, "^FU") & is.na(domain) ~ "Fungi",
+#       !(is.na(domain)) ~ domain
+#     ),
+#     clasificados = case_when(
+#       str_detect(id_biota, pattern = "NO CLASIFICADO") ~ "no clasificada",
+#       TRUE ~ "clasificada"
+#     )
+#   ) |> 
+#   group_by(domain, clasificados) |>
+#   count()
 
 ##----------------------------------------------------------------------------#
 ## Primer gráfico nº 1 mapa de portada
@@ -188,16 +188,16 @@ n_biota_dominio <- biota %>%
   count(domain) %>%
   rename(n_biota = n)
 
-n_biodiversidadgjc_dominio <- species %>% 
+n_jcb_dominio <- species %>% 
   filter(medium == "Terrestre") %>%
   group_by(scientific_name, domain) %>%
   count() %>%
   ungroup() %>%
   count(domain) %>%
-  rename(n_biodiversidadgjc = n)
+  rename(n_jcb = n)
 
 n_domain_joined <- inner_join(n_biota_dominio, 
-                              n_biodiversidadgjc_dominio, 
+                              n_jcb_dominio, 
                               by = "domain") %>%
   pivot_longer(-domain, 
                names_to = "datos",
@@ -206,7 +206,7 @@ n_domain_joined <- inner_join(n_biota_dominio,
   mutate(
     datos = case_when(
       datos == "n_biota" ~ "Biota",
-      datos == "n_biodiversidadgjc" ~ "Mis datos"
+      datos == "n_jcb" ~ "Mis datos"
     ),
     per = case_when(
       datos == "Biota" ~ 100,
@@ -215,7 +215,7 @@ n_domain_joined <- inner_join(n_biota_dominio,
   ) 
   
 
-plot_domain_biota_biodiversidadgjc <- n_domain_joined %>%
+plot_domain_biota_jcb <- n_domain_joined %>%
   mutate(
     datos = factor(
       datos,
@@ -281,8 +281,8 @@ geom_text(aes(domain, per, label = label),
                                      color = "transparent")
   ) 
   
-ggsave(plot= plot_domain_biota_biodiversidadgjc, 
-       "results/figures/domain_biota_biodiversidadgjc.png",
+ggsave(plot= plot_domain_biota_jcb, 
+       "results/figures/domain_biota_jcb.png",
        width = 8, height = 5)  
 
 ##----------------------------------------------------------------------------#

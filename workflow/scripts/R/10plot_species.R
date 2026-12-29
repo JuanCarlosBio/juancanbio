@@ -4,7 +4,7 @@
 ##==============================================
 
 ## Se usarán los datos del procesados en 07process_map_layers.R 
-source("workflow/scripts/R/09process_map_layers.R")
+source("../workflow/scripts/R/09process_map_layers.R")
 
 ## URL donde pongo fotos para las etiquetas de las especies
 url_photos_species <- "https://raw.githubusercontent.com/biologyphotos/flora_gc/refs/heads/main/"
@@ -17,9 +17,9 @@ species <- f_species("species_data_base.csv") |>
   mutate(species_photos = glue("{url_photos_species}{id_biota}.jpg"))
 
 ## Creamos un recuento de especies en los ENP y lo añadiremos a la etiqueta
-system("python3 code/python/05_count_pne_species.py")
-species_pne <- read_csv("data/processed/species/pne_species_count.csv")
-protected_species_pne <- read_csv("data/processed/geospatial/temp_protected_species.csv")
+system("python3 ../workflow/scripts/python/05_count_pne_species.py")
+species_pne <- read_csv("../data/interim/pne_species_count.csv")
+protected_species_pne <- read_csv("../data/processed/geospatial/temp_protected_species.csv")
 all_species_pne <- rbind(species_pne, protected_species_pne)
 
 ## Capa de las especies protegidas formada por las especies y número de estas
