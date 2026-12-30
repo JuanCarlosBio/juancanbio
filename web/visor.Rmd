@@ -153,7 +153,7 @@ box-sizing: border-box;
   </tr>
 </table>
 
-Ayuda para el manejo del mapa &#10132; [documentación](../docs/app_help.md).
+Ayuda para el manejo del mapa &#10132; [documentación](https://github.com/JuanCarlosBio/juancanbio/blob/main/docs/app_help.md).
 
 Si estás interesado en una especie en particualar, pero no te sabes el nombre científico, pero sí el común, puedes buscarlo en el [inventario](./inventario.html).
 

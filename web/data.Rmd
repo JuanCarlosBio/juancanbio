@@ -234,9 +234,9 @@ No obstante, considero que el valor de estas observaciones no reside únicamente
 
 Ahora bien, viendo este gráfico, me motiva en seguir identificando especies de la comunidad, guardando una base de datos de fotografías de especies. 
 
-<div style="../results/figures/domain_biota_biodiversidadgjc.png">
+<div style="../results/figures/domain_biota_jcb.png">
   <img 
-    src="../results/figures/domain_biota_biodiversidadgjc.png"
+    src="../results/figures/domain_biota_jcb.png"
     alt="Distribución de especies en los ENP de Gran Canaria"
     style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
     onclick="openImage(this.src)"
