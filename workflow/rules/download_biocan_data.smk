@@ -7,7 +7,7 @@ rule download_biota_data:
         "data/raw/biocan/centinela_species.csv",
         "data/raw/biocan/exos_species.csv" 
     conda:
-        "enviroments/env.yml"
+        "../../environments/env.yml"
     shell:
         """
         bash {input.bash_script}

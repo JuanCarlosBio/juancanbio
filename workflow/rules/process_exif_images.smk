@@ -17,10 +17,10 @@ rule process_exif_images:
         check_labels = "results/reports/week_names_label_errors.txt",
         check_centinela = "results/reports/check_centinela.txt"
     conda:
-        "enviroments/env.yml"
+        "../../environments/env.yml"
     shell:
         """
-        mkdir -p processed/observations/ results/ results/reports/
+        mkdir -p data/processed/observations/ results/ results/reports/
         Rscript {input.r_script}
         Rscript {input.check_errors_labels} > {log.check_labels}
         Rscript {input.check_centinela} > {log.check_centinela}

@@ -11,8 +11,14 @@ RUN apt-get update && apt-get install -y \
     ca-certificates \
     libglib2.0-0 \
     vim \
+    locales \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+RUN locale-gen en_US.UTF-8
+
+ENV LANG=en_US.UTF-8
+ENV LC_ALL=en_US.UTF-8
 
 # Instalar Miniconda
 RUN wget --quiet https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh \

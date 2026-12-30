@@ -12,7 +12,7 @@ rule download_images:
         "data/interim/exif/raw_dropbox_links_fungi_content.tsv",
         "data/interim/exif/raw_dropbox_links_bryophyta_content.tsv"
     conda:
-        "enviroments/env.yml"
+        "../../environments/env.yml"
     shell:
         """
         mkdir -p data/ data/raw/ data/raw/images/ data/interim/exif/

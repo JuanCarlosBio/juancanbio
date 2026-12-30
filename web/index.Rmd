@@ -315,6 +315,7 @@ Estudio estadístico de la biodiversidad y distribución de especies en Canarias
 &bull; Procedencia de las especies.<br>
 &bull; Número de especies por isla.<br>
 &bull; Presencia de especies en <strong>espacios protegidos</strong>.<br>
+<br>
 <div style="text-align: center;">
 <button class="button" onclick="window.location.href='./data'">Estudia las ESTADÍSTICAS!</button>
 </div>

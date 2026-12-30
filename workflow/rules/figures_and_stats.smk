@@ -17,7 +17,7 @@ rule figures_and_stats:
         "results/figures/gc_grid_plot.png",
         "results/figures/domain_biota_jcb.png"
     conda:
-        "enviroments/env.yml"
+        "../../environments/env.yml"
     shell:
         """
         Rscript {input.script_r}

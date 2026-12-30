@@ -8,7 +8,7 @@ rule download_canary_islands_shp:
         "data/raw/gis/ZEC.shp",
         "data/raw/gis/Malla_5x5_tierra_c.shp"
     conda:
-        "enviroments/env.yml"
+        "../../environments/env.yml"
     shell:
         """
         bash {input.bash_script}

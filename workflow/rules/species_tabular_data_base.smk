@@ -10,7 +10,7 @@ rule species_tabular_data_base:
         "data/processed/db/species_data_base.csv",
         "data/processed/db/species_data_base.shp"
     conda:
-        "enviroments/env.yml"
+        "../../environments/env.yml"
     shell:
         """
         mkdir -p data/processed/db
