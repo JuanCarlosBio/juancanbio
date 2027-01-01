@@ -150,7 +150,7 @@ map <- leaflet() |>
                 style = list(
                   "font-weight" = "normal",
                   "padding" = "3px 8px",
-                  "font-size" = "10px"
+                  "font-size" = "12px"
                 ),
                 maxHeight = 220
               ),           
@@ -196,8 +196,8 @@ map <- leaflet() |>
      "<br><strong>ZEC:</strong> ",
      glue("{if_else(is.na(species$COD_LIC), '-', species$COD_LIC)} {if_else(is.na(species$NOMZEC), '', species$NOMZEC)}"),
      "<hr style=border: 1px solid black; width: 100%>",
-     "<strong><u>EMPLO FOTOGRÁFICO</u></strong>",
-     "Por motivos de la producción, es podible que no haya imágen por el momento:",
+     "<strong><u>FOTO DE LA ESPECIE</u></strong>",
+     "<br><span style='color=darkgray'>Es posible que no haya imágen por el momento:</span>",
      glue("<br><img class='center' src='{species$species_photos}' style='width: 270px; height: 200px;'>"),
      "</p>"
      ) |> lapply(htmltools::HTML), 
@@ -205,7 +205,7 @@ map <- leaflet() |>
        style = list(
          "font-weight" = "normal",
          "padding" = "3px 8px",
-         "font-size" = "10px"
+         "font-size" = "12px"
        ),
        maxHeight = 220
      ),
