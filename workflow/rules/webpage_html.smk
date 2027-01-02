@@ -23,8 +23,11 @@ rule webpage_html:
         figure_plot_species_per_islands_type = "results/figures/plot_species_per_islands_type.png",
         figure_plot_observations = "results/figures/plot_observations.png",
         figure_plot_gc_species_pne = "results/figures/plot_gc_species_pne.png",
+        figure_plot_tn_species_pne = "results/figures/plot_tn_species_pne.png",
         figure_gc_grid_plot = "results/figures/gc_grid_plot.png",
-        figure_domain_biota_jcb = "results/figures/domain_biota_jcb.png"
+        figure_domain_biota_jcb = "results/figures/domain_biota_jcb.png",
+        figure_plotgrid_gc_zec = "results/figures/gc_grid_plot_zec.png",
+        figure_plotgrid__tn_zec = "results/figures/tn_grid_plot_zec.png"
     output:
         "web/index.html",
         "web/visor.html",

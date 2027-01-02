@@ -159,21 +159,58 @@ Si estás interesado en una especie en particualar, pero no te sabes el nombre c
 
 <br>
 
+<center>
+
 ```{r, echo = FALSE, message = FALSE, warning=FALSE, out.width = '100%'}
 source("../workflow/scripts/R/10plot_species.R")
 
 bscols(
-  widths = c(3, 6, 3),
-  "",
+  widths = c(4, 4, 4),
+  filter_select(
+    id = "domain",
+    label = htmltools::HTML("REINO"),
+    sharedData = sd,
+    group = ~domain,
+  ),
+  filter_select(
+    id = "class",
+    label = htmltools::HTML("CLASE"),
+    sharedData = sd,
+    group = ~order,
+  ),
+  filter_select(
+    id = "order",
+    label = htmltools::HTML("ORDEN"),
+    sharedData = sd,
+    group = ~order,
+  ),
+  filter_select(
+    id = "family",
+    label = htmltools::HTML("FAMILIA"),
+    sharedData = sd,
+    group = ~family,
+  ),
   filter_select(
     id = "scientific_name",
-    label = htmltools::HTML("BUSCA LAS ESPECIES QUE TE INTERESEN"),
+    label = htmltools::HTML("ESPECIE"),
     sharedData = sd,
     group = ~scientific_name,
-    ""
+  ),
+  filter_select(
+    id = "origin",
+    label = htmltools::HTML("ORIGEN"),
+    sharedData = sd,
+    group = ~origin,
   ))
 
+```
+
+</center>
+
+```{r, echo = FALSE, message = FALSE, warning=FALSE, out.width = '100%'}
+
 map
+
 ```
 
 </div>

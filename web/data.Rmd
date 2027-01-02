@@ -421,7 +421,11 @@ En esta base de datos se guarda información de especies que aparecen en la ***R
               border-radius:5px;">
 </div>
 
-### *Estudio detallado de las especies en los ENP de **Gran Canaria***
+## Estudio general de la categoría de los ENP donde he encontrado las especies en las islas 
+
+En este apartado muestro un estudio general de las especies que encuentro en las islas, pero por el momento solo mostraré los resultados de Gran Canaria y Tenerife debido a que son las únicas en las que tengo más especies identificadas. 
+
+### *Estudio general de las especies en las categorías ENP de **Gran Canaria***
 
 <div style="../results/figures/plot_gc_species_pne.png">
   <img 
@@ -454,9 +458,46 @@ En esta base de datos se guarda información de especies que aparecen en la ***R
               border-radius:5px;">
 </div>
 
+### *Estudio general de las especies en las categorías ENP de **Tenerife***
+
+<div style="../results/figures/plot_tn_species_pne.png">
+  <img 
+    src="../results/figures/plot_tn_species_pne.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
+
+## Estudio detallado de los ENP donde he encontrado las especies en las islas 
+
 **De la información anterior, me interesa saber los sitios en concreto de estos ENP en los que he encontrado especies.**
 
 Esta información se encuentra en el siguiente gráfico, en el que recomiendo pulsar para ver zoom:
+
+### Estudio detallado de las las especies que he encontrado en cada ENP que he visitado en las isla de **Gran Canaria**
 
 <div style="text-align: center;">
   <img 
@@ -497,15 +538,54 @@ function openImage(src) {
 }
 </script>
 
-## Zonas de Especial Conservación
+### Estudio detallado de las las especies que he encontrado en cada ENP que he visitado en **Tenerife**
 
-En Canarias hay zonas de conservación, que son áreas protegidas determinadas por la Unión Europea.
+<div style="text-align: center;">
+  <img 
+    src="../results/figures/tn_grid_plot.png"
+    alt="Distribución de especies en los ENP de Gran Canaria"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
 
-### *Isla de Gran Canaria*
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
 
-En este apartado, muestro las estadísticas de mis especies en cada zona de La isla.
 
-Se trata de la mi Isla de procedencia, por lo que es en la cuál tengo más observaciones. Como en el gráfico de los ENP, recomiendo pulsar el zoom para ver mejor los datos:
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
+
+<script>
+function openImage(src) {
+  document.getElementById("modalImage").src = src;
+  document.getElementById("imageModal").style.display = "flex";
+}
+</script>
+
+## Estudio detallado de las especies a las zonas ZEC que he visitado en las islas
+
+Las Zonas Especiales de Conservación (ZEC) forman parte de la Red Natura 2000 y tienen como objetivo proteger la biodiversidad europea.
+
+En este estudio se muestran las especies identificadas durante las visitas de campo a diferentes ZEC de las Islas Canarias, analizando su diversidad y distribución.
+
+### *Estudio detallado de las especies en las ZEC de **Gran Canaria***
 
 <div style="text-align: center;">
   <img 
@@ -538,6 +618,49 @@ Se trata de la mi Isla de procedencia, por lo que es en la cuál tengo más obse
               object-fit:contain;
               border-radius:5px;">
 </div>
+
+
+<script>
+function openImage(src) {
+  document.getElementById("modalImage").src = src;
+  document.getElementById("imageModal").style.display = "flex";
+}
+</script>
+
+### *Estudio detallado de las especies en las ZEC de **Tenerife***
+
+<div style="text-align: center;">
+  <img 
+    src="../results/figures/tn_grid_plot_zec.png"
+    alt="Distribución de especies en las ZEC de Tenerife"
+    style="width: 100%; max-width: 100%; cursor: zoom-in; border-radius: 6px;"
+    onclick="openImage(this.src)"
+  >
+</div>
+
+<div id="imageModal" 
+     onclick="this.style.display='none'"
+     style="display:none;
+            position:fixed;
+            z-index:9999;
+            padding:30px;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(255,243,216,0.85);
+            cursor:zoom-out;
+            align-items:center;
+            justify-content:center;">
+
+
+  <img id="modalImage"
+       style="max-width:95%;
+              max-height:95%;
+              object-fit:contain;
+              border-radius:5px;">
+</div>
+
 
 <script>
 function openImage(src) {

@@ -439,8 +439,13 @@ category_fungi_plot <- category_fungi  |>
     axis.ticks = element_blank(),
   );category_fungi_plot 
 
-plot_category_joined <- plot_grid(category_metazoa_plot, category_plantae_plot, category_fungi_plot)
+plot_category_joined <- plot_grid(
+  category_metazoa_plot, 
+  category_plantae_plot, 
+  category_fungi_plot,
+  ncol = 1
+  )
 
 ggsave(plot= plot_category_joined, 
        "results/figures/plot_category_joined.png",
-       width = 16, height = 9)  
+       width = 8, height = 10)  
